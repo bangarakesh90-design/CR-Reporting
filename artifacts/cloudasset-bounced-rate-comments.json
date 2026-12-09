@@ -1,0 +1,676 @@
+{
+  "release": {
+    "id": "28005",
+    "name": "Cloudasset Phase 1",
+    "projectKey": "CR",
+    "startDate": "2026-08-08",
+    "releaseDate": "2026-09-30",
+    "released": false
+  },
+  "from": "2026-07-08",
+  "to": "2026-09-30",
+  "asOf": "2026-09-30T11:25:02.099Z",
+  "totalAcceptanceTickets": 39,
+  "bouncedTickets": 25,
+  "bounceRate": 64.1,
+  "tickets": [
+    {
+      "key": "CR-357",
+      "summary": "Define custom attributes at Asset Classification level",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-09T16:49:45.775Z",
+      "bouncedAt": "2026-09-11T15:16:23.424Z",
+      "comments": []
+    },
+    {
+      "key": "CR-358",
+      "summary": "Define custom attributes at Asset Category level",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-09T16:49:47.674Z",
+      "bouncedAt": "2026-09-11T15:16:01.068Z",
+      "comments": [
+        {
+          "id": "585953",
+          "author": "Ravi Kumar Soni",
+          "createdAt": "2026-08-18T14:27:15.390Z",
+          "updatedAt": null,
+          "body": "Update: As discussed with @Manish Bhardwaj  and @Sushant Patil  , since the https://cloudpermit.atlassian.net/browse/CR-357 is very related to this, and having it done by 2 persons may cause conflict, and as @Sushant Patil  has already made changes around the same lines, so handing this over to @Sushant Patil ."
+        },
+        {
+          "id": "585431",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-08-14T15:37:58.369Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue Should be all set"
+        },
+        {
+          "id": "585430",
+          "author": "Andrew Blue",
+          "createdAt": "2026-08-14T15:35:17.592Z",
+          "updatedAt": null,
+          "body": "@Nick Iwuc Can you help out Ravi and grant him access to the Figma file for asset categories?\nCC:@Ravi Kumar Soni"
+        }
+      ]
+    },
+    {
+      "key": "CR-359",
+      "summary": "Manage Asset Classifications",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:49:51.782Z",
+      "bouncedAt": "2026-09-11T20:56:35.234Z",
+      "comments": [
+        {
+          "id": "587799",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-11T20:56:33.520Z",
+          "updatedAt": "2026-09-11T20:57:55.781Z",
+          "body": "Feedback from acceptance testing…\nWhen adding a classification, the prefix is not automatically added\n[Attachment: image-20260911-205504.png]When clicking the add classification button, can we put focus on the classification name textbox so the user doesn’t have to click into the modal. Entering the name is the only action available to the user with the modal being open.\nFor status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma."
+        },
+        {
+          "id": "586681",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-08-27T19:03:06.543Z",
+          "updatedAt": null,
+          "body": "@Sushant Patil @Andrew Blue Will both categories and classifications have a prefix field?"
+        },
+        {
+          "id": "586678",
+          "author": "Sushant Patil",
+          "createdAt": "2026-08-27T18:30:37.974Z",
+          "updatedAt": null,
+          "body": "Hi @Nick Iwuc  @Andrew Blue \nThere seems to be a slight discrepancy between the requirements mentioned in the acceptance criteria and the screens provided in Figma. Could you please complete the table below to clarify which fields apply to each screen?\n\tCategory Detail View mode\tCategory Detail Edit mode\tClassification Detail View Mode\tClassification Detail Edit Mode\t\nPrefix field\t\t\t\t\t\nDescription field\t\t\t\t\t\nAlso, could you help to clarify what the red marker right below the Details header represent in edit mode\n[Attachment: image-20260827-182915.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-360",
+      "summary": "Manage Asset Categories",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:50:04.878Z",
+      "bouncedAt": "2026-09-11T20:58:46.474Z",
+      "comments": [
+        {
+          "id": "587800",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-11T20:58:44.301Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing…\nFor status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma."
+        }
+      ]
+    },
+    {
+      "key": "CR-381",
+      "summary": "Create a Location Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-07T06:39:42.408Z",
+      "bouncedAt": "2026-09-10T18:47:03.884Z",
+      "comments": [
+        {
+          "id": "584820",
+          "author": "Patrick Roy",
+          "createdAt": "2026-08-07T16:39:18.773Z",
+          "updatedAt": null,
+          "body": "@Stephen Neale @Manish Bhardwaj I believe I had addressed that in this ticket https://cloudpermit.atlassian.net/browse/CR-812 and had asked you to review it and split it up into subtickets if needed https://cloudpermit.slack.com/archives/D0ASMRMD3E3/p1785250466319579 The ticket is still waiting on development. Let me know if there is anything missing there."
+        },
+        {
+          "id": "584817",
+          "author": "Andrew Blue",
+          "createdAt": "2026-08-07T16:04:06.984Z",
+          "updatedAt": null,
+          "body": "@Manish Bhardwaj The create modal should only show Name, Asset Tag, Parent, Category, Classification, and Department. The section in the ticket that shows all fields was meant to be there for a reference as you look to build out the data model for assets/locations."
+        },
+        {
+          "id": "584811",
+          "author": "Manish Bhardwaj",
+          "createdAt": "2026-08-07T14:57:53.137Z",
+          "updatedAt": null,
+          "body": "Hi @Andrew Blue , @Patrick Roy , @Nick Iwuc \n\nNeed clarification about the ticket scope. The description lists many fields, but the Figma shows only Name, Asset Tag, Parent Category, Classification, and Department. Should the ticket include only these fields for creation now, or will it include other fields not shown in Figma? Please clarify.\n\nThanks"
+        }
+      ]
+    },
+    {
+      "key": "CR-382",
+      "summary": "Create an Asset Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:49:57.850Z",
+      "bouncedAt": "2026-09-10T18:48:26.344Z",
+      "comments": [
+        {
+          "id": "584802",
+          "author": "Raj Sojitra",
+          "createdAt": "2026-08-07T13:16:53.516Z",
+          "updatedAt": null,
+          "body": "[Attachment: Screenshot 2026-08-05 190204.png][Attachment: Screenshot 2026-08-05 190149.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-385",
+      "summary": "Assign a Parent Entity",
+      "status": "Done",
+      "acceptedAt": "2026-08-26T11:14:50.480Z",
+      "bouncedAt": "2026-08-31T20:08:46.787Z",
+      "comments": [
+        {
+          "id": "586503",
+          "author": "Kunal Behl",
+          "createdAt": "2026-08-26T11:09:34.661Z",
+          "updatedAt": null,
+          "body": "I have verified this using CR-810_Kendo_Rebuild_QA with the Jun 11 schema, tested across different scenarios, and it looks good. I've documented the detailed observations here: https://cloudpermit.atlassian.net/browse/CR-1239 .\nTest cases are added in https://cloudpermit.atlassian.net/browse/CR-1238 \nHence moving to acceptance testing \nCC - @Csilla Csépke Kykkänen @Pamela Liu"
+        }
+      ]
+    },
+    {
+      "key": "CR-405",
+      "summary": "View Locations",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-08-20T16:44:01.150Z",
+      "bouncedAt": "2026-09-11T21:06:00.869Z",
+      "comments": [
+        {
+          "id": "587801",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-11T21:05:59.022Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing…\nSearch doesn't search anywhere in the location name; only searches from the beginning (ex. typing in park doesn't return all records that contain park, only returns records that start with park)\nAfter talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.\n• Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)\n• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)\n• [Attachment: image-20260911-210258.png]\nSort in grid mode should move to the table headers\n• Nick has updated Figma to reflect this. It seems that fields except ID are sortable. Please make the ID also sortable in the table."
+        },
+        {
+          "id": "587777",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-09-11T17:21:26.459Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue @Kunal Behl @Taryn Krier  Here is an example of sorted headers (ascending and descending). The Figma has been updated to reflect.\n[Attachment: Screenshot 2026-09-11 at 1.18.50 PM.png]"
+        },
+        {
+          "id": "587484",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-08T20:00:40.319Z",
+          "updatedAt": null,
+          "body": "@Kunal Behl When in grid view, I think sort should move to the table headers. I believe that’s what we’ve talked about in the past. @Nick Iwuc  what do you think? I think the mocks showing a sort by in the filter bar may just be a carry over from the card view. Maybe?\n\nAs for the header having some sort of different treatment, I’m not sure any of our mocks show the header having a different color or treatment.\nCC: @Taryn Krier"
+        }
+      ]
+    },
+    {
+      "key": "CR-406",
+      "summary": "View Assets - Card View",
+      "status": "Done",
+      "acceptedAt": "2026-09-01T04:48:55.494Z",
+      "bouncedAt": "2026-09-11T21:12:02.488Z",
+      "comments": [
+        {
+          "id": "587802",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-11T21:12:01.636Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing…\n• Search doesn't search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn't return all records that contain pump, only returns records that start with pump)\n• After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.\n• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)\n• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)\n• [Attachment: image-20260911-210258.png]\n• Categories associated to Locations show up in the filter. It should only show categories associated to assets\n• The category dropdown doesn’t show a scrollbar and goes off the screen\n• [Attachment: image-20260911-211155.png]"
+        },
+        {
+          "id": "586553",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-08-26T20:08:42.048Z",
+          "updatedAt": null,
+          "body": "@Raj Sojitra I’ll update the components to show both ID and Asset Tag as well as some other considerations."
+        },
+        {
+          "id": "586534",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-08-26T15:06:59.933Z",
+          "updatedAt": null,
+          "body": "@Raj Sojitra Added!"
+        }
+      ]
+    },
+    {
+      "key": "CR-407",
+      "summary": "View Assets Hierarchy",
+      "status": "Done",
+      "acceptedAt": "2026-09-11T05:07:24.137Z",
+      "bouncedAt": "2026-09-15T20:01:02.746Z",
+      "comments": [
+        {
+          "id": "588001",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-15T20:00:59.729Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing:\n• Clicking a location navigates to list of locations instead of detail page for that specific location\n• Increase indent for children that don't have additional children\n• Basically add the space of the chevron to better show that a record is a child if it also doesn’t have a child\n• [Attachment: image-20260915-195530.png]\n• On search:\n• Bold matching search term in search results when you hit enter\n• Bold matching search in dropdown and fix weird space issue\n• [Attachment: Screenshot 2026-09-14 at 8.59.25 PM.png]\n• In the search result dropdown, should truncate the item if there isn’t enough room to display\n• Show root, immediate parent, and then the matching search term\n• Wrap in the dropdown if necessary\n• Examples\n• Overflow\n• [Attachment: image-20260915-195945.png]\n• Searching field returns a record that doesn’t match\n• Searched for Bases, which is a child of Middle Creek Field 3. Bases is returned even though it doesn’t match the search term. It’s parent does, but that entity itself does not match\n• [Attachment: Screenshot 2026-09-15 at 10.11.48 AM.png]\nCC: @Nick Iwuc @Taryn Krier"
+        },
+        {
+          "id": "587342",
+          "author": "Deepanshu Srivastava",
+          "createdAt": "2026-09-07T06:59:28.846Z",
+          "updatedAt": null,
+          "body": "Moving this ticket for manual testing. The dependent ticket, CR-1285, is closed.\n\n@Manish Bhardwaj CC"
+        },
+        {
+          "id": "585071",
+          "author": "Deepanshu Srivastava",
+          "createdAt": "2026-08-10T13:39:15.433Z",
+          "updatedAt": null,
+          "body": "Hi have tested the ticket and recorded my observations below:\n\n Navigation\n• [Y] Asset Hierarchy has an entry point in the main navigation\n• [Y] Clicking it loads the hierarchy view\nTree Display\n• [Y] Top-level entities (no parent) appear at the root\n• [Y] Each node shows: Name, Entity Type, Category, Classification, Status\n• [Y] Name is clickable and navigates to the location/asset detail page\n• [Y] Both Locations and Assets appear in the same unified tree (e.g. pump station + child pumps)\nExpand / Collapse\n• [Y] Clicking a node expands it to show direct children\n• [Y] Children load lazily (not all pre-loaded on page load)\n• [Y] A loading indicator is shown while children are fetching\n• [Y] Expanding one node does not expand others\n• [Y] Clicking an expanded node collapses it and hides children\n• [ ] \"Collapse All\" button resets all nodes back to root-level view\nInfinite Scroll (root level)\n• [Y] Root entities load in batches (not all at once)\n• [Y] Scrolling to the bottom loads more root entities\n• [Y] Loading indicator shown during fetch\nSearch — Dropdown\n• [Y] Search bar is at the top of the hierarchy\n• [Y] Typing fewer than 3 characters does not trigger a search\n• [Y] At 3+ characters, a dropdown appears with matching results\n• [ ] Matching text in entity names is highlighted\n• [Y] Each result shows the breadcrumb path (ancestors → chevrons → name)\n• [Y] If breadcrumb is too long, shows first and last with … in between\n• [Y] Selecting a single item from the dropdown filters the tree to show only that entity\n• [ ] Tree is expanded only to the matched entity (matched entity itself is not expanded further)\nSearch — Enter / Full Search\n• [ ] Pressing Enter executes a search returning all matching entities\n• [ ] Tree expands to show all matches, but not their children\nSearch Pills\n• [ ] After selecting a single item: pill shows the breadcrumb path to that item\n• [ ] After pressing Enter: pill shows the search term\n• [Y] Pill has a dismiss/close button\n• [ ] Dismissing the pill resets the hierarchy view to its original state\n@Lisha Prasad"
+        }
+      ]
+    },
+    {
+      "key": "CR-408",
+      "summary": "View Location/Asset (Entity) Detail",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-10T19:22:50.235Z",
+      "bouncedAt": "2026-09-14T19:52:12.064Z",
+      "comments": [
+        {
+          "id": "587909",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-14T19:52:09.256Z",
+          "updatedAt": null,
+          "body": "Comments from acceptance testing…\n• Identification tab\n• Details block doesn't show following fields:\n• Department\n• Tracked Mobile flag (only for assets)\n• Category & Class header should say Category & Classification Attributes\n• Category and Classification fields don’t show in that section \n• Custom attributes also don't show\n• Equipment Details section (Asset attributes) \n• Missing fields for Warranty Number and Manufacturer\n• Financial & Status tab\n• Condition section\n• Change Physical Condition to Physical Assessment\nCC: @Taryn Krier @Nick Iwuc"
+        },
+        {
+          "id": "586402",
+          "author": "Raj Sojitra",
+          "createdAt": "2026-08-25T06:50:01.872Z",
+          "updatedAt": "2026-08-25T07:03:06.533Z",
+          "body": "Changes of https://cloudpermit.atlassian.net/browse/CR-408 is covered in below PRs: \n1. CR-937: https://github.com/cloudpermit/cr-web/pull/387 \n2. CR-938: https://github.com/cloudpermit/cr-web/pull/383"
+        },
+        {
+          "id": "586049",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-08-19T14:33:39.986Z",
+          "updatedAt": null,
+          "body": "@Raj Sojitra I’ve added the proper controls. Let’s have the preview button work only on image files that can be opened in a new browser tab and be disabled on files that aren’t supported for now.\n[Attachment: Screenshot 2026-08-19 at 10.32.06 AM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-441",
+      "summary": "2. Create an Inspection Group",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-23T05:50:50.413Z",
+      "bouncedAt": "2026-09-25T20:48:32.825Z",
+      "comments": [
+        {
+          "id": "589134",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-25T20:48:32.710Z",
+          "updatedAt": null,
+          "body": "Feedback from Acceptance Testing on Sep 25, 2026:\n• Placeholder text in create modal should say Enter an inspection group name, not Enter a category name\n• [Attachment: Screenshot 2026-09-25 at 4.44.17 PM.png]\n• Default Question Type dropdown only has an option for Yes/No. Where are the other default question type options?\n[Attachment: Screenshot 2026-09-25 at 4.44.24 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png]\n• Why does the Department show up in all caps with an underscore?\n• [Attachment: Screenshot 2026-09-25 at 4.47.17 PM.png][Attachment: Screenshot 2026-09-25 at 4.47.29 PM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-444",
+      "summary": "5. Create an Inspection Form",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-14T20:04:22.611Z",
+      "bouncedAt": "2026-09-25T20:57:36.397Z",
+      "comments": [
+        {
+          "id": "589135",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-25T20:57:34.583Z",
+          "updatedAt": null,
+          "body": "Feedback from Acceptance Testing on Sep 25, 2026:\n• Update the placeholder text in the modal\n• For name, use the following as placeholder text: “Enter a form name”\n• For Description, use the following as placeholder text: “Enter a description”\n• [Attachment: Screenshot 2026-09-25 at 4.54.14 PM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-649",
+      "summary": "Configure Work Order Number Prefix and Sequence",
+      "status": "Done",
+      "acceptedAt": "2026-09-11T06:40:19.607Z",
+      "bouncedAt": "2026-09-15T19:29:41.285Z",
+      "comments": [
+        {
+          "id": "587993",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-15T19:29:38.743Z",
+          "updatedAt": null,
+          "body": "@Raju Gupta Let’s update this page to use the same edit paradigm we use in other places. Each section should be read-only with an edit button in the top right. When clicking edit, the inputs become editable and save and cancel buttons are present. Use a light gray background in each section which helps show the input fields (they will have a white background). \nOne additional question/feedback, it seems that you can’t move the current work order number down. Shouldn’t you be able to adjust that number as long as there are no work orders with a number lower than that? The goal is for work order number to be unique so as long as we don’t allow the user to drop the number to a point where there could potentially be a duplicate we should be ok, right?\nCC: @Nick Iwuc @Taryn Krier"
+        },
+        {
+          "id": "587989",
+          "author": "Nick Iwuc",
+          "createdAt": "2026-09-15T18:54:19.674Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue @Raju Gupta @Taryn Krier The Figma has been updated."
+        },
+        {
+          "id": "587926",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-15T00:53:11.507Z",
+          "updatedAt": null,
+          "body": "@Nick Iwuc @Taryn Krier The WO settings page seems to look and behave a little different than other blocks where you can save. There is no read-only with an edit button that enables save and cancel. Instead, there is a constant save button that is a different color and size than other save buttons.\n[Attachment: image-20260915-005253.png]What should the behavior be here?"
+        }
+      ]
+    },
+    {
+      "key": "CR-650",
+      "summary": "Configure Work Order Categories and Custom Fields",
+      "status": "Done",
+      "acceptedAt": "2026-09-21T03:13:52.051Z",
+      "bouncedAt": "2026-09-23T19:20:06.866Z",
+      "comments": [
+        {
+          "id": "588890",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-23T19:20:04.339Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing\nEverything looks good. The only request is that we show the same field types here that we do for entity category/classification. I’m not sure why the ticket originally called out a subset of field types. I’ve removed that blurb.\nIf we can include those additional field types, we should be good!"
+        },
+        {
+          "id": "588784",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-22T20:04:20.279Z",
+          "updatedAt": null,
+          "body": "@Kamlesh Gorasiya The video looks good. I’ll perform acceptance testing tomorrow when I get back home (I’m traveling the first part of this week). \nThe data type isn’t able to be edited because there is concern that changing the data type would be destructive to data already entered for this field on existing locations/assets. So that behavior is intentional."
+        },
+        {
+          "id": "588728",
+          "author": "Taryn Krier",
+          "createdAt": "2026-09-22T13:25:32.502Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue Yes, similar to the deactivate clarification seen in the video above in this comment thread.  Keep it clear for what they’re deleting.\n[Attachment: image-20260922-132448.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-652",
+      "summary": "Create a Work Order from the Universal Base Template",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-23T21:05:55.313Z",
+      "bouncedAt": "2026-09-25T19:27:38.307Z",
+      "comments": [
+        {
+          "id": "589114",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-25T19:27:36.735Z",
+          "updatedAt": null,
+          "body": "Feedback from Acceptance Testing on Sep 25, 2026:\n• The assigned to dropdown shouldn’t show pills when the dropdown is expanded. It should operate as a type-ahead multi-select dropdown. Once a user is selected, it should appear as a pill.\n• It should look like this:\n• [Attachment: Screenshot 2026-09-25 at 3.23.45 PM.png]Instead of:\n• [Attachment: Screenshot 2026-09-25 at 9.43.26 AM.png]"
+        },
+        {
+          "id": "588467",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-18T20:33:01.569Z",
+          "updatedAt": null,
+          "body": "@Arpit Khandelwal You should be able to find all the colors for the status pills here:\n\nhttps://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=601-4540&t=WbzQ15ZEnE4s9sED-4cc: @Nick Iwuc @Taryn Krier"
+        },
+        {
+          "id": "588394",
+          "author": "Arpit Khandelwal",
+          "createdAt": "2026-09-18T15:16:52.062Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue For the Status field also, we need the color labels for all available status options. In Figma, only three status options and their colors are currently shown. Could you please provide the color mapping for the remaining statuses as well ?"
+        }
+      ]
+    },
+    {
+      "key": "CR-655",
+      "summary": "View Work Order List",
+      "status": "Bounced",
+      "acceptedAt": "2026-09-16T06:12:56.850Z",
+      "bouncedAt": "2026-09-17T17:54:51.915Z",
+      "comments": [
+        {
+          "id": "588324",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-17T17:54:48.394Z",
+          "updatedAt": null,
+          "body": "Couple of new things I found today while trying to respond to Deepanshu.\nThere is a weird formatting thing happening for selected items in a filter dropdown.\n[Attachment: Screenshot 2026-09-17 at 1.47.06 PM.png]On the Created Date filter, can we just move to straight showing the date range selector? Making the user check a checkbox when it’s the only thing they can do is kind of frustrating and doesn’t add any value.\n[Attachment: Screenshot 2026-09-17 at 1.46.18 PM.png]"
+        },
+        {
+          "id": "588323",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-17T17:52:55.075Z",
+          "updatedAt": null,
+          "body": "@Deepanshu Srivastava I think Nick is trying to show the UX behavior in Figma, not the values to be displayed. Looks to me like showing it’s a multi-select filter, what hover state looks like, and then showing we should badge the number of records selected in the dropdown. The actual values for Priority should be defined in https://cloudpermit.atlassian.net/browse/CR-652. They are:\n• Priority (required)\n• Priority values are: \n• Low\n• Medium\n• High\n• Critical\nLet’s rename the “Name” sort to “WO Name”.\nInstead of saying Entity in the sort by dropdown and in the filter, let’s say Asset/Location. \nThat’s a good question about what that Asset/Location picker should look like. @Nick Iwuc @Taryn Krier, I think I need your help here. We need to have a way to pick one or more assets/locations to filter down the work order list. And I almost think we need to provide a way to select a specific entity, or this entity and all it’s children (I want to see everything happening at Town Hall which includes it and all of it’s child floors, rooms, etc.)"
+        },
+        {
+          "id": "588302",
+          "author": "Deepanshu Srivastava",
+          "createdAt": "2026-09-17T14:15:42.604Z",
+          "updatedAt": null,
+          "body": "@Andrew Blue \n• The search is working fine. The “Untitled Work Order“ which was searched in the screenshot, is the default behavior of UI when workorder name is not present/null in the DB. So when you search “order“ it won’t return anything.\n• Searching by WO number is working. Search triggers after the user enters at least 3 characters (we have this functionality implemented already).\n• Priority sort has 3 types as per figma. Critical can be added though.\n• Ascending priority sort will then display critical too.\n• Descending priority sort is displaying medium as of now. It should display low. Will be fixed.\n• “Name“ is “Work Order Name“ in sort by dropdown. Can be renamed.\n• Sort by work order number is screen zoom out issue. It gets broken when screen is at 65% zoom out. Above that it works fine. (verified at local).\n\n[Attachment: image-20260917-141416.png]\n@Patrick Roy  @Manish Bhardwaj  @Nick Iwuc  CC"
+        }
+      ]
+    },
+    {
+      "key": "CR-729",
+      "summary": "Edit Location/Asset (Entity) Details",
+      "status": "Bounced",
+      "acceptedAt": "2026-09-14T20:04:11.403Z",
+      "bouncedAt": "2026-09-16T21:19:55.095Z",
+      "comments": [
+        {
+          "id": "588167",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-16T21:19:54.051Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing…\n• Don't show dash for empty description\n• As a pattern, don't show a dash for any empty field that doesn't have a label\n• If the field has a label then we can show the dash because it’s clear the dash is related to that field\n• Status only shows Active and Inactive\n• Status (required, defaulted to Active; options are: Purchased, Installed, Active, Inactive, Stolen, Decommissioned)\n• These should hopefully match the values already used in CityReporter for asset status\n• I can’t upload a .jpg file as an attachment or the image avatar for a location/asset. What file types are allowed?\n• Location geometry doesn't allow for placing points or drawing lines and polygons (screenshot)\n• [Attachment: Screenshot 2026-09-16 at 11.17.08 AM.png]\n• Update Condition Rating field so that 5 is the best and 1 is the worst. Invert the dropdown values so 5 appears at the top. Add verbiage to give context that 5 is the best and 1 is the worst\n• 5 - Excellent\n• 4 - Good\n• 3 - Fair\n• 2 - Poor\n• 1 - Critical\n• Update the display of the condition rating when in read-only mode\n• Instead of showing something like 3/5 show 5 stars with the stars filled in to represent the rating\n• A rating of 5 would show 5 filled in stars; a rating of 3 would show 3 filled in stars, etc.\n• The color of the stars should match the deep purple of the sidebar background\n• Condition history chart updates each time you change the rating and just shows a year as a placeholder\n• Anchor the chart to a daily changes. If the rating changes multiple times during a day, the chart would show the latest rating for that day\n• Legend at the bottom of the chart would reflect the day of the change\n• The chart shouldn’t show every day if there has been no change in rating. It should plot points for the days in which the rating did change\n• Condition history chart permanently shows a label\n• [Attachment: image-20260916-190024.png]\n• Remove Purchase Cost from Value History table\n• The purchase price won’t change but replacement cost and current value will\n• Updating the replacement cost for an entity that also had a current value just showed the replacement cost in the table. Shouldn’t it show both value, even though the current value didn’t change? The current implementation makes it look like current value went to 0 or something.\n• [Attachment: Screenshot 2026-09-16 at 12.05.50 PM.png]\nCC: @Patrick Roy @Taryn Krier @Nick Iwuc"
+        },
+        {
+          "id": "587658",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-10T14:26:14.451Z",
+          "updatedAt": null,
+          "body": "@Raj Sojitra All of those fields should be optional. A user could enter in any of those dates or none of those dates. \nCC: @Manish Bhardwaj @Patrick Roy @Pamela Liu"
+        },
+        {
+          "id": "587630",
+          "author": "Raj Sojitra",
+          "createdAt": "2026-09-10T09:59:54.956Z",
+          "updatedAt": null,
+          "body": "Hi @Andrew Blue  @Patrick Roy @Pamela Liu \nShould we allow users to enter the installation date without providing the manufacturing and purchase dates, or vice versa? Or should all three dates be mandatory fields?\n[Attachment: image-20260910-095627.png]cc: @Manish Bhardwaj"
+        }
+      ]
+    },
+    {
+      "key": "CR-811",
+      "summary": "View Assets - Grid View",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-08-31T06:42:21.320Z",
+      "bouncedAt": "2026-09-15T19:33:21.498Z",
+      "comments": [
+        {
+          "id": "587995",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-15T19:33:19.547Z",
+          "updatedAt": null,
+          "body": "Feedback from acceptance testing…\n• Search doesn't search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn't return all records that contain pump, only returns records that start with pump)\n• Update the treatment of selected filters.\n• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)\n• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)\n• [Attachment: image-20260911-210258.png]\n• Sort should move to the headers in the filter. Clicking the header should sort the table based off that column. Remove the sort by option from the filter bar\n• Only show clear filters when a filter has been selected\n• It should continue to show to the left of the filters but only show it if there is something to clear\nCC: @Nick Iwuc @Taryn Krier"
+        }
+      ]
+    },
+    {
+      "key": "CR-1166",
+      "summary": "1. List of Inspection Groups",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-21T03:16:15.080Z",
+      "bouncedAt": "2026-09-25T20:37:26.714Z",
+      "comments": [
+        {
+          "id": "589131",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-25T20:37:25.062Z",
+          "updatedAt": null,
+          "body": "Feedback from Acceptance Testing on Sep 25, 2026:\n• Default question type labels look strange and don't match what you see in CityReporter\n• [Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.15 PM.png]\n• Only show Clear filters when filters are enabled and move it to the left of the filter dropdowns"
+        }
+      ]
+    },
+    {
+      "key": "CR-1171",
+      "summary": "4. List of Inspection Forms",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-16T05:59:59.412Z",
+      "bouncedAt": "2026-09-25T20:42:00.213Z",
+      "comments": [
+        {
+          "id": "589132",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-25T20:41:57.800Z",
+          "updatedAt": null,
+          "body": "Feedback from Acceptance Testing on Sep 25, 2026:\n• Search doesn't search for contains, seems to only search for things that start wtih the search string\n• Move sort to the column headers and remove the sort by dropdown in the filters section\n• Only show Clear filters when a filter is applied and move that option to the left of the filter dropdowns"
+        }
+      ]
+    },
+    {
+      "key": "CR-1354",
+      "summary": "Entity Parent Picker control - No child entries shows",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T05:26:52.030Z",
+      "bouncedAt": "2026-09-14T14:59:45.183Z",
+      "comments": [
+        {
+          "id": "587889",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-14T14:59:41.818Z",
+          "updatedAt": null,
+          "body": "I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see no child entries if I choose a bottom level node in the tree and then open the dropdown again.\n[Attachment: Screenshot 2026-09-14 at 10.58.28 AM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-1357",
+      "summary": "Entity parent picker - Show selected entity and breadcrumb",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T05:26:49.509Z",
+      "bouncedAt": "2026-09-14T15:01:26.887Z",
+      "comments": [
+        {
+          "id": "587890",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-14T15:01:24.713Z",
+          "updatedAt": null,
+          "body": "I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see a breadcrumb if I type and search for an entity. I don’t see the new treatment described in this ticket.\n[Attachment: Screenshot 2026-09-14 at 11.00.33 AM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-1449",
+      "summary": "Create Location - Required field placement",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T06:35:25.947Z",
+      "bouncedAt": "2026-09-14T14:33:29.034Z",
+      "comments": [
+        {
+          "id": "587888",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-14T14:33:27.739Z",
+          "updatedAt": null,
+          "body": "I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.\n[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-1450",
+      "summary": "Create Asset - Required field placement",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T06:35:28.401Z",
+      "bouncedAt": "2026-09-14T14:32:24.124Z",
+      "comments": [
+        {
+          "id": "587887",
+          "author": "Andrew Blue",
+          "createdAt": "2026-09-14T14:32:20.929Z",
+          "updatedAt": null,
+          "body": "I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.\n[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]"
+        }
+      ]
+    },
+    {
+      "key": "CR-386",
+      "summary": "Change Category or Classification on an Existing Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-16T04:38:26.796Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-389",
+      "summary": "Auto-generate ID",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:50:00.320Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-442",
+      "summary": "3. Edit an Inspection Group",
+      "status": "PR merged",
+      "acceptedAt": "2026-09-30T05:09:50.398Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-445",
+      "summary": "6. View/Edit an Inspection Form & Details tab",
+      "status": "Done",
+      "acceptedAt": "2026-09-23T03:51:46.958Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-638",
+      "summary": "Spike - Investigate Adopting React for Cloudassets and evaluating replacement of Kendo UI and ThemeBuilder",
+      "status": "In Review",
+      "acceptedAt": "2026-08-19T21:10:27.276Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-651",
+      "summary": "Configure Work Order Dropdown Options (Work Type, Trade)",
+      "status": "Done",
+      "acceptedAt": "2026-09-16T18:22:14.135Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-656",
+      "summary": "Due Date Warning Indicator",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:07:01.602Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-657",
+      "summary": "Work Order Detail View/Edit",
+      "status": "PR merged",
+      "acceptedAt": "2026-09-30T05:06:58.026Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-658",
+      "summary": "Manage the Work Order Status Lifecycle",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:07:11.921Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-660",
+      "summary": "Copy(clone) a Work Order",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:06:53.723Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-670",
+      "summary": "Initial Asset Hierarchy Backend design",
+      "status": "Done",
+      "acceptedAt": "2026-09-23T13:50:29.514Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-684",
+      "summary": "Decouple Asset Form Group and Form from Class and Category",
+      "status": "Done",
+      "acceptedAt": "2026-09-15T16:09:09.570Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-829",
+      "summary": "[API] Cloudassets — Asset List API",
+      "status": "Done",
+      "acceptedAt": "2026-08-25T05:56:29.806Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-1364",
+      "summary": "Add logout button in Cloudasset",
+      "status": "Done",
+      "acceptedAt": "2026-09-10T08:32:11.843Z",
+      "bouncedAt": null
+    }
+  ]
+}

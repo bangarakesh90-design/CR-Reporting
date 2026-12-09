@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#F26522",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ffdbd0",
+                        "on-primary-container": "#390c00",
+                        "secondary": "#515f74",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#d5e3fd",
+                        "on-secondary-container": "#0d1c2f",
+                        "tertiary": "#6b5e40",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#f4e2bb",
+                        "on-tertiary-container": "#241a04",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#410002",
+                        "outline": "#737687",
+                        "background": "#fafafa",
+                        "on-background": "#191b24",
+                        "surface": "#ffffff",
+                        "on-surface": "#191b24",
+                        "surface-variant": "#e1e1ee",
+                        "on-surface-variant": "#424656",
+                        "inverse-surface": "#2e303a",
+                        "inverse-on-surface": "#eff0fd",
+                        "outline-variant": "#c3c6d8",
+                        "surface-container-highest": "#e1e1ee",
+                        "surface-container-high": "#e7e7f4",
+                        "surface-container": "#ecedfa",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "xl": "32px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Inter", "sans-serif"],
+                        "body-base": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "data-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #fafafa; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Component (COMPONENTS_9) -->
+<aside class="fixed left-0 top-0 flex flex-col h-screen w-64 border-r border-gray-200 bg-gray-50 z-50 pt-16 font-sans text-sm font-medium duration-200 ease-in-out">
+<div class="absolute top-0 left-0 w-full h-16 flex items-center px-4 border-b border-gray-200">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg" data-icon="account_tree">account_tree</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-gray-900 leading-none">Project Report</h1>
+<p class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Enterprise Analytics</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow pt-4">
+<a class="bg-white text-orange-600 border-l-4 border-orange-600 flex items-center px-4 py-3 shadow-sm" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-gray-600 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assignment">assignment</span>
+                Projects
+            </a>
+<a class="text-gray-600 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+                Users
+            </a>
+<a class="text-gray-600 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 py-4 border-t border-gray-200">
+<button class="w-full bg-primary text-white py-2.5 px-4 rounded font-label-caps uppercase flex items-center justify-center space-x-2 active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Project</span>
+</button>
+</div>
+<div class="mt-auto border-t border-gray-200">
+<a class="text-gray-600 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="text-gray-600 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+                Log Out
+            </a>
+</div>
+</aside>
+<div class="ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar Component (COMPONENTS_9) -->
+<header class="flex justify-between items-center h-16 px-8 w-full sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm font-sans antialiased text-sm tracking-tight">
+<div class="flex items-center flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded focus:ring-1 focus:ring-primary focus:border-primary text-body-sm transition-all" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-8">
+<nav class="hidden md:flex items-center space-x-6">
+<span class="text-orange-600 font-bold border-b-2 border-orange-600 pb-1 cursor-pointer">Nexus Dashboard</span>
+<button class="text-gray-600 font-medium hover:text-orange-600 transition-colors cursor-pointer active:opacity-70">Project Selector</button>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-gray-500 hover:text-orange-600 transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-orange-600 transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-9 w-9 rounded-full bg-gray-200 overflow-hidden cursor-pointer border border-gray-300 active:opacity-70 transition-opacity">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_jez-sslI9tQ_NUAMspuhAvun_Mvabgcy5dzlrOX1gkvTAbxAorhNN88JBtyxSpFilqDjzSN87wmceJN5IBFgiY8M2IWc8iDz9LiAwxbScJePchXs2J0eJ797jsTXLp7hOTNDchLXHa8FQxE9ww_Wr3biDSJ9I76UoaCzUfOGkhw5GeMcUA6yWnpsYctvfRKtn2trbwTOFNEk4M3QgeFD2cJCre2jPFV_zZA2X78TEBFZKfhZoxzX7p87RCy90Bpwx2HjSDtWf2I0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="p-gutter space-y-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Nexus Core Alpha</h2>
+<div class="flex items-center mt-1 space-x-2">
+<span class="material-symbols-outlined text-xs text-gray-400" data-icon="schedule">schedule</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last Refreshed: Oct 24, 2023, 14:42 PM</p>
+</div>
+</div>
+<button class="inline-flex items-center px-4 py-2 bg-white border border-outline-variant rounded hover:bg-gray-50 transition-colors font-label-caps text-on-surface active:opacity-80">
+<span class="material-symbols-outlined mr-2 text-sm" data-icon="refresh">refresh</span>
+                    REFRESH DATA
+                </button>
+</div>
+<!-- Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-white border border-gray-200 p-md flex flex-col justify-between rounded shadow-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-gray-500 uppercase tracking-widest">Overall Progress</span>
+<div class="p-2 bg-orange-50 rounded">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="analytics">analytics</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-on-surface">68%</div>
+<div class="w-full bg-gray-100 h-1.5 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-200 p-md flex flex-col justify-between rounded shadow-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-gray-500 uppercase tracking-widest">Epics Count</span>
+<div class="p-2 bg-primary-container rounded">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="view_agenda">view_agenda</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-on-surface">12</div>
+<p class="font-body-sm text-on-surface-variant mt-1">4 Active, 8 Planned</p>
+</div>
+</div>
+<div class="bg-white border border-gray-200 p-md flex flex-col justify-between rounded shadow-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-gray-500 uppercase tracking-widest">Blocked Items</span>
+<div class="p-2 bg-error-container rounded">
+<span class="material-symbols-outlined text-error text-xl" data-icon="block">block</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-error">3</div>
+<p class="font-body-sm text-error mt-1">Requiring immediate action</p>
+</div>
+</div>
+<div class="bg-white border border-gray-200 p-md flex flex-col justify-between rounded shadow-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-gray-500 uppercase tracking-widest">Total Work Items</span>
+<div class="p-2 bg-gray-100 rounded">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="task">task</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-3xl font-bold text-on-surface">142</div>
+<p class="font-body-sm text-on-surface-variant mt-1">+12 from last week</p>
+</div>
+</div>
+</div>
+<!-- Visualization Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Epic Completion Overview -->
+<div class="lg:col-span-1 bg-white border border-gray-200 flex flex-col rounded shadow-sm">
+<div class="p-md border-b border-gray-200">
+<h3 class="font-headline-md text-headline-md">Epic Completion</h3>
+</div>
+<div class="p-lg flex flex-col items-center justify-center flex-grow space-y-6">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f3f4f6" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#F26522" stroke-dasharray="251.2" stroke-dashoffset="80.38" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#515f74" stroke-dasharray="251.2" stroke-dashoffset="180.38" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold">68%</span>
+<span class="text-[10px] font-label-caps text-gray-500">TOTAL</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary mr-2"></span>
+<span>Completed</span>
+</div>
+<span class="font-data-mono">68%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-secondary mr-2"></span>
+<span>In Progress</span>
+</div>
+<span class="font-data-mono">22%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-gray-100 mr-2 border border-gray-200"></span>
+<span>To Do</span>
+</div>
+<span class="font-data-mono">10%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Epic List Progress -->
+<div class="lg:col-span-2 bg-white border border-gray-200 flex flex-col rounded shadow-sm">
+<div class="p-md border-b border-gray-200 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Epic Performance</h3>
+<span class="font-label-caps text-primary cursor-pointer hover:underline">VIEW ALL</span>
+</div>
+<div class="p-md flex-grow overflow-y-auto max-h-[400px]">
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-base font-semibold">User Authentication Redesign</span>
+<span class="font-data-mono text-primary">92%</span>
+</div>
+<div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-base font-semibold">API Gateway Version 3</span>
+<span class="font-data-mono text-primary">45%</span>
+</div>
+<div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-base font-semibold">Cloud Migration: Phase 2</span>
+<span class="font-data-mono text-primary">12%</span>
+</div>
+<div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 12%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-base font-semibold">Mobile Dashboard Parity</span>
+<span class="font-data-mono text-primary">78%</span>
+</div>
+<div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-base font-semibold">Security Patch Suite</span>
+<span class="font-data-mono text-primary">100%</span>
+</div>
+<div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+<div class="p-md border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
+<h3 class="font-headline-md text-headline-md">Active Work Items</h3>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 hover:bg-white rounded border border-transparent hover:border-gray-200 transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 text-gray-500 hover:bg-white rounded border border-transparent hover:border-gray-200 transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 border-b border-gray-200">
+<th class="px-6 py-3 font-label-caps text-gray-500 uppercase">ID</th>
+<th class="px-6 py-3 font-label-caps text-gray-500 uppercase">Title</th>
+<th class="px-6 py-3 font-label-caps text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 font-label-caps text-gray-500 uppercase">Assignee</th>
+<th class="px-6 py-3 font-label-caps text-gray-500 uppercase text-center">SP</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="px-6 py-4 font-data-mono text-gray-400">NX-402</td>
+<td class="px-6 py-4 font-body-base font-medium">Implement OAuth2 Proxy Layer</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-50 text-orange-700">In Progress</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full bg-gray-200 mr-3 flex-shrink-0">
+<img alt="Sarah" class="w-full h-full rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnLe7RObcI19CSHrcuShniAutitGdmOAlvQOzz7zca89EWxqThLMNfTrvH4BLCeevqeVRfDsInHWWl40eNOZBOA30hFsay4c2fmCd17cN29Wody-CxRVmBUJ9vgAgThEMYit_9re3Thv0ZN_4Mv0ForzwlDXO7WWaJsGskYq6NMQvYReqPz4DuGDm1_JqD9qeeOoiYI8-e_WXWmWEFNvOcpoDQKPEHfyME7tLIabWLDqRRjAovV2FNLlj9MZOo_jTNepRarVkL2llx"/>
+</div>
+<span class="font-body-sm">Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-mono">8</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="px-6 py-4 font-data-mono text-gray-400">NX-398</td>
+<td class="px-6 py-4 font-body-base font-medium">Database Latency Investigation</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Blocked</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full bg-gray-200 mr-3 flex-shrink-0">
+<img alt="Marco" class="w-full h-full rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE5DgT5QoJJprI0Dqpv8uD_am9LtrpAsqRgObdgqt2TJTlsrFc6a8WQ2y7P7ANe6mso6yfm5ezyIWt7UD-ZqPJLPSSXkQGKQzupAYyu2347JylIVs_LM-aieGO9Me_sBWA5RDTPyXLceCZNPQacgFdLJDwiG8xkPm77V9Nhp8ZYDLG4wOdLeRCQWNHCANOpB_2hbznztNleubHW68Scspdq5PQYpYct-1kKPj95Yf2hhIKHgbiC2J-HPvx5Ik9DcWg1xzH7DyaDJJ3"/>
+</div>
+<span class="font-body-sm">Marco Rossi</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-mono">13</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="px-6 py-4 font-data-mono text-gray-400">NX-415</td>
+<td class="px-6 py-4 font-body-base font-medium">Frontend Components Refactor</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">To Do</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full bg-gray-200 mr-3 flex-shrink-0">
+<img alt="Elena" class="w-full h-full rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjoVM_sXZD4cdIbMbU5EX-AH0Wp4z9F-_7CTOcA7VdtEqLipZizE1JucneK6bH84aT-tn4I5kbh2DEzSSYpNGtO0c1hK8R3YXU-7CeQmICK3_1Z7ciNpSl_SQdCayYuZqNXhHD3P8zte9Ik-cNTnrWa2YmckXSdjjrh9m66e9Ylk5CiZXb1hxNPUKAJc8EVJyVwB1KZkzk0rC58TzGuHltqFsyXM05DjlY09F9RSI3xI57-bSJvl7N_HmCbJRyVnkf2_idR0jRRDO8"/>
+</div>
+<span class="font-body-sm">Elena Vance</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-mono">5</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="px-6 py-4 font-data-mono text-gray-400">NX-389</td>
+<td class="px-6 py-4 font-body-base font-medium">Draft Documentation for V3 API</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-white">Completed</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full bg-gray-200 mr-3 flex-shrink-0">
+<img alt="David" class="w-full h-full rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX1ML6eA1llwPyUw8HUpK9H6HEcVjhtGqGs5nLMOZAperaaF_c3ZMeC-K7Kqt_UdW115XQKCJN3EXiCeQgmLjNZxU4Yi-Qk62C8sDvdZMdMudsPgTUZ65OKlLDr8lQQwy8soGPZKLzlUVDByfLWoQ_IY603jBnibbvNHMib0AT9x4Pp8zjZegdpYdZ9M3Kkj0NfTYv_11D7ZsSodkJU6KpAy7VKo9eYHbhQEwRO8kAvgeES_sZ-NmOtrd6TJUSZ7C9YE9etF_j_FJl"/>
+</div>
+<span class="font-body-sm">David Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-mono">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md bg-gray-50/50 border-t border-gray-200 flex items-center justify-between">
+<span class="font-body-sm text-on-surface-variant">Showing 4 of 24 active items</span>
+<div class="flex space-x-2">
+<button class="px-3 py-1 border border-gray-200 bg-white rounded text-xs font-semibold disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 border border-gray-200 bg-white rounded text-xs font-semibold hover:border-primary transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

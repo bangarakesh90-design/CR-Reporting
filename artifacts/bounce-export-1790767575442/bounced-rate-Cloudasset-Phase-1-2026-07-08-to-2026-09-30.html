@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bounced Rate — Cloudasset Phase 1</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;color:#161616;background:#fff;margin:0;padding:32px}main{max-width:1100px;margin:auto}h1{margin:0}h2{font-size:18px}h3{font-size:14px;margin:0 0 12px}.muted{color:#525252}.summary{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.metric{flex:1;min-width:170px;padding:18px;background:#f4f4f4;border:1px solid #ddd}.metric strong{display:block;font-size:32px}.rate{color:#0f62fe}.error{color:#a2191f}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;vertical-align:top;border:1px solid #ddd;padding:12px;overflow-wrap:anywhere}th{background:#eee}th:first-child{width:36%}.bounced{background:#fff1f1}.comments{background:#fafafa}article{padding:12px;background:white;border-left:3px solid #c6c6c6;margin:8px 0}article p{margin:0 0 8px;color:#525252}.comment-body{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{padding:0;font-size:11px}thead{display:table-header-group}article{break-inside:avoid}.summary{break-inside:avoid}}@media(max-width:600px){body{padding:12px}th,td{padding:6px;font-size:12px}}
+</style></head><body><main>
+<h1>Bounced Rate</h1><h2>Cloudasset Phase 1 (CR)</h2>
+<p>2026-07-08 to 2026-09-30 (inclusive, UTC)</p><p class="muted">Report refreshed 2026-09-30 11:25:02.099 UTC</p>
+<div class="summary"><div class="metric">Sent to Acceptance Testing<strong>39</strong></div><div class="metric">Tickets Bounced Back<strong>25</strong></div><div class="metric">Bounced Rate<strong class="rate">64.1%</strong></div></div>
+<p>25 ÷ 39 × 100.</p>
+<p class="muted">Each ticket is counted once. Bounced tickets must first enter Acceptance Testing and then Bounced within the selected dates. Current release tickets are used, excluding epics.</p>
+<p class="muted">Last three available comments at or before the first qualifying bounce, newest first. Comment text reflects its current version in Jira; later edits are marked.</p>
+<table><thead><tr><th>Ticket</th><th>Acceptance Testing (UTC)</th><th>Bounced (UTC)</th><th>Current Status</th></tr></thead><tbody><tr class="bounced"><td><strong>CR-357</strong><div>Define custom attributes at Asset Classification level</div></td><td>2026-09-09 16:49:45.775 UTC</td><td>2026-09-11 15:16:23.424 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-357</h3><p>No comments available at or before this bounce.</p></td></tr><tr class="bounced"><td><strong>CR-358</strong><div>Define custom attributes at Asset Category level</div></td><td>2026-09-09 16:49:47.674 UTC</td><td>2026-09-11 15:16:01.068 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-358</h3><article><p><strong>Ravi Kumar Soni</strong> · 2026-08-18 14:27:15.390 UTC</p><div class="comment-body">Update: As discussed with @Manish Bhardwaj  and @Sushant Patil  , since the https://cloudpermit.atlassian.net/browse/CR-357 is very related to this, and having it done by 2 persons may cause conflict, and as @Sushant Patil  has already made changes around the same lines, so handing this over to @Sushant Patil .</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-14 15:37:58.369 UTC</p><div class="comment-body">@Andrew Blue Should be all set</div></article><article><p><strong>Andrew Blue</strong> · 2026-08-14 15:35:17.592 UTC</p><div class="comment-body">@Nick Iwuc Can you help out Ravi and grant him access to the Figma file for asset categories?
+CC:@Ravi Kumar Soni</div></article></td></tr><tr class="bounced"><td><strong>CR-359</strong><div>Manage Asset Classifications</div></td><td>2026-09-09 16:49:51.782 UTC</td><td>2026-09-11 20:56:35.234 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-359</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 20:56:33.520 UTC · Edited 2026-09-11 20:57:55.781 UTC</p><div class="comment-body">Feedback from acceptance testing…
+When adding a classification, the prefix is not automatically added
+[Attachment: image-20260911-205504.png]When clicking the add classification button, can we put focus on the classification name textbox so the user doesn’t have to click into the modal. Entering the name is the only action available to the user with the modal being open.
+For status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-27 19:03:06.543 UTC</p><div class="comment-body">@Sushant Patil @Andrew Blue Will both categories and classifications have a prefix field?</div></article><article><p><strong>Sushant Patil</strong> · 2026-08-27 18:30:37.974 UTC</p><div class="comment-body">Hi @Nick Iwuc  @Andrew Blue 
+There seems to be a slight discrepancy between the requirements mentioned in the acceptance criteria and the screens provided in Figma. Could you please complete the table below to clarify which fields apply to each screen?
+	Category Detail View mode	Category Detail Edit mode	Classification Detail View Mode	Classification Detail Edit Mode	
+Prefix field					
+Description field					
+Also, could you help to clarify what the red marker right below the Details header represent in edit mode
+[Attachment: image-20260827-182915.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-360</strong><div>Manage Asset Categories</div></td><td>2026-09-09 16:50:04.878 UTC</td><td>2026-09-11 20:58:46.474 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-360</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 20:58:44.301 UTC</p><div class="comment-body">Feedback from acceptance testing…
+For status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma.</div></article></td></tr><tr class="bounced"><td><strong>CR-381</strong><div>Create a Location Entity</div></td><td>2026-09-07 06:39:42.408 UTC</td><td>2026-09-10 18:47:03.884 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-381</h3><article><p><strong>Patrick Roy</strong> · 2026-08-07 16:39:18.773 UTC</p><div class="comment-body">@Stephen Neale @Manish Bhardwaj I believe I had addressed that in this ticket https://cloudpermit.atlassian.net/browse/CR-812 and had asked you to review it and split it up into subtickets if needed https://cloudpermit.slack.com/archives/D0ASMRMD3E3/p1785250466319579 The ticket is still waiting on development. Let me know if there is anything missing there.</div></article><article><p><strong>Andrew Blue</strong> · 2026-08-07 16:04:06.984 UTC</p><div class="comment-body">@Manish Bhardwaj The create modal should only show Name, Asset Tag, Parent, Category, Classification, and Department. The section in the ticket that shows all fields was meant to be there for a reference as you look to build out the data model for assets/locations.</div></article><article><p><strong>Manish Bhardwaj</strong> · 2026-08-07 14:57:53.137 UTC</p><div class="comment-body">Hi @Andrew Blue , @Patrick Roy , @Nick Iwuc 
+
+Need clarification about the ticket scope. The description lists many fields, but the Figma shows only Name, Asset Tag, Parent Category, Classification, and Department. Should the ticket include only these fields for creation now, or will it include other fields not shown in Figma? Please clarify.
+
+Thanks</div></article></td></tr><tr class="bounced"><td><strong>CR-382</strong><div>Create an Asset Entity</div></td><td>2026-09-09 16:49:57.850 UTC</td><td>2026-09-10 18:48:26.344 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-382</h3><article><p><strong>Raj Sojitra</strong> · 2026-08-07 13:16:53.516 UTC</p><div class="comment-body">[Attachment: Screenshot 2026-08-05 190204.png][Attachment: Screenshot 2026-08-05 190149.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-385</strong><div>Assign a Parent Entity</div></td><td>2026-08-26 11:14:50.480 UTC</td><td>2026-08-31 20:08:46.787 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-385</h3><article><p><strong>Kunal Behl</strong> · 2026-08-26 11:09:34.661 UTC</p><div class="comment-body">I have verified this using CR-810_Kendo_Rebuild_QA with the Jun 11 schema, tested across different scenarios, and it looks good. I&#39;ve documented the detailed observations here: https://cloudpermit.atlassian.net/browse/CR-1239 .
+Test cases are added in https://cloudpermit.atlassian.net/browse/CR-1238 
+Hence moving to acceptance testing 
+CC - @Csilla Csépke Kykkänen @Pamela Liu</div></article></td></tr><tr class="bounced"><td><strong>CR-405</strong><div>View Locations</div></td><td>2026-08-20 16:44:01.150 UTC</td><td>2026-09-11 21:06:00.869 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-405</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 21:05:59.022 UTC</p><div class="comment-body">Feedback from acceptance testing…
+Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in park doesn&#39;t return all records that contain park, only returns records that start with park)
+After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.
+• Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+Sort in grid mode should move to the table headers
+• Nick has updated Figma to reflect this. It seems that fields except ID are sortable. Please make the ID also sortable in the table.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-09-11 17:21:26.459 UTC</p><div class="comment-body">@Andrew Blue @Kunal Behl @Taryn Krier  Here is an example of sorted headers (ascending and descending). The Figma has been updated to reflect.
+[Attachment: Screenshot 2026-09-11 at 1.18.50 PM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-08 20:00:40.319 UTC</p><div class="comment-body">@Kunal Behl When in grid view, I think sort should move to the table headers. I believe that’s what we’ve talked about in the past. @Nick Iwuc  what do you think? I think the mocks showing a sort by in the filter bar may just be a carry over from the card view. Maybe?
+
+As for the header having some sort of different treatment, I’m not sure any of our mocks show the header having a different color or treatment.
+CC: @Taryn Krier</div></article></td></tr><tr class="bounced"><td><strong>CR-406</strong><div>View Assets - Card View</div></td><td>2026-09-01 04:48:55.494 UTC</td><td>2026-09-11 21:12:02.488 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-406</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 21:12:01.636 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)
+• After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.
+• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+• Categories associated to Locations show up in the filter. It should only show categories associated to assets
+• The category dropdown doesn’t show a scrollbar and goes off the screen
+• [Attachment: image-20260911-211155.png]</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-26 20:08:42.048 UTC</p><div class="comment-body">@Raj Sojitra I’ll update the components to show both ID and Asset Tag as well as some other considerations.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-26 15:06:59.933 UTC</p><div class="comment-body">@Raj Sojitra Added!</div></article></td></tr><tr class="bounced"><td><strong>CR-407</strong><div>View Assets Hierarchy</div></td><td>2026-09-11 05:07:24.137 UTC</td><td>2026-09-15 20:01:02.746 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-407</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 20:00:59.729 UTC</p><div class="comment-body">Feedback from acceptance testing:
+• Clicking a location navigates to list of locations instead of detail page for that specific location
+• Increase indent for children that don&#39;t have additional children
+• Basically add the space of the chevron to better show that a record is a child if it also doesn’t have a child
+• [Attachment: image-20260915-195530.png]
+• On search:
+• Bold matching search term in search results when you hit enter
+• Bold matching search in dropdown and fix weird space issue
+• [Attachment: Screenshot 2026-09-14 at 8.59.25 PM.png]
+• In the search result dropdown, should truncate the item if there isn’t enough room to display
+• Show root, immediate parent, and then the matching search term
+• Wrap in the dropdown if necessary
+• Examples
+• Overflow
+• [Attachment: image-20260915-195945.png]
+• Searching field returns a record that doesn’t match
+• Searched for Bases, which is a child of Middle Creek Field 3. Bases is returned even though it doesn’t match the search term. It’s parent does, but that entity itself does not match
+• [Attachment: Screenshot 2026-09-15 at 10.11.48 AM.png]
+CC: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-09-07 06:59:28.846 UTC</p><div class="comment-body">Moving this ticket for manual testing. The dependent ticket, CR-1285, is closed.
+
+@Manish Bhardwaj CC</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-08-10 13:39:15.433 UTC</p><div class="comment-body">Hi have tested the ticket and recorded my observations below:
+
+ Navigation
+• [Y] Asset Hierarchy has an entry point in the main navigation
+• [Y] Clicking it loads the hierarchy view
+Tree Display
+• [Y] Top-level entities (no parent) appear at the root
+• [Y] Each node shows: Name, Entity Type, Category, Classification, Status
+• [Y] Name is clickable and navigates to the location/asset detail page
+• [Y] Both Locations and Assets appear in the same unified tree (e.g. pump station + child pumps)
+Expand / Collapse
+• [Y] Clicking a node expands it to show direct children
+• [Y] Children load lazily (not all pre-loaded on page load)
+• [Y] A loading indicator is shown while children are fetching
+• [Y] Expanding one node does not expand others
+• [Y] Clicking an expanded node collapses it and hides children
+• [ ] &quot;Collapse All&quot; button resets all nodes back to root-level view
+Infinite Scroll (root level)
+• [Y] Root entities load in batches (not all at once)
+• [Y] Scrolling to the bottom loads more root entities
+• [Y] Loading indicator shown during fetch
+Search — Dropdown
+• [Y] Search bar is at the top of the hierarchy
+• [Y] Typing fewer than 3 characters does not trigger a search
+• [Y] At 3+ characters, a dropdown appears with matching results
+• [ ] Matching text in entity names is highlighted
+• [Y] Each result shows the breadcrumb path (ancestors → chevrons → name)
+• [Y] If breadcrumb is too long, shows first and last with … in between
+• [Y] Selecting a single item from the dropdown filters the tree to show only that entity
+• [ ] Tree is expanded only to the matched entity (matched entity itself is not expanded further)
+Search — Enter / Full Search
+• [ ] Pressing Enter executes a search returning all matching entities
+• [ ] Tree expands to show all matches, but not their children
+Search Pills
+• [ ] After selecting a single item: pill shows the breadcrumb path to that item
+• [ ] After pressing Enter: pill shows the search term
+• [Y] Pill has a dismiss/close button
+• [ ] Dismissing the pill resets the hierarchy view to its original state
+@Lisha Prasad</div></article></td></tr><tr class="bounced"><td><strong>CR-408</strong><div>View Location/Asset (Entity) Detail</div></td><td>2026-09-10 19:22:50.235 UTC</td><td>2026-09-14 19:52:12.064 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-408</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 19:52:09.256 UTC</p><div class="comment-body">Comments from acceptance testing…
+• Identification tab
+• Details block doesn&#39;t show following fields:
+• Department
+• Tracked Mobile flag (only for assets)
+• Category &amp; Class header should say Category &amp; Classification Attributes
+• Category and Classification fields don’t show in that section 
+• Custom attributes also don&#39;t show
+• Equipment Details section (Asset attributes) 
+• Missing fields for Warranty Number and Manufacturer
+• Financial &amp; Status tab
+• Condition section
+• Change Physical Condition to Physical Assessment
+CC: @Taryn Krier @Nick Iwuc</div></article><article><p><strong>Raj Sojitra</strong> · 2026-08-25 06:50:01.872 UTC · Edited 2026-08-25 07:03:06.533 UTC</p><div class="comment-body">Changes of https://cloudpermit.atlassian.net/browse/CR-408 is covered in below PRs: 
+1. CR-937: https://github.com/cloudpermit/cr-web/pull/387 
+2. CR-938: https://github.com/cloudpermit/cr-web/pull/383</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-19 14:33:39.986 UTC</p><div class="comment-body">@Raj Sojitra I’ve added the proper controls. Let’s have the preview button work only on image files that can be opened in a new browser tab and be disabled on files that aren’t supported for now.
+[Attachment: Screenshot 2026-08-19 at 10.32.06 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-441</strong><div>2. Create an Inspection Group</div></td><td>2026-09-23 05:50:50.413 UTC</td><td>2026-09-25 20:48:32.825 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-441</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:48:32.710 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Placeholder text in create modal should say Enter an inspection group name, not Enter a category name
+• [Attachment: Screenshot 2026-09-25 at 4.44.17 PM.png]
+• Default Question Type dropdown only has an option for Yes/No. Where are the other default question type options?
+[Attachment: Screenshot 2026-09-25 at 4.44.24 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png]
+• Why does the Department show up in all caps with an underscore?
+• [Attachment: Screenshot 2026-09-25 at 4.47.17 PM.png][Attachment: Screenshot 2026-09-25 at 4.47.29 PM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-444</strong><div>5. Create an Inspection Form</div></td><td>2026-09-14 20:04:22.611 UTC</td><td>2026-09-25 20:57:36.397 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-444</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:57:34.583 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Update the placeholder text in the modal
+• For name, use the following as placeholder text: “Enter a form name”
+• For Description, use the following as placeholder text: “Enter a description”
+• [Attachment: Screenshot 2026-09-25 at 4.54.14 PM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-649</strong><div>Configure Work Order Number Prefix and Sequence</div></td><td>2026-09-11 06:40:19.607 UTC</td><td>2026-09-15 19:29:41.285 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-649</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 19:29:38.743 UTC</p><div class="comment-body">@Raju Gupta Let’s update this page to use the same edit paradigm we use in other places. Each section should be read-only with an edit button in the top right. When clicking edit, the inputs become editable and save and cancel buttons are present. Use a light gray background in each section which helps show the input fields (they will have a white background). 
+One additional question/feedback, it seems that you can’t move the current work order number down. Shouldn’t you be able to adjust that number as long as there are no work orders with a number lower than that? The goal is for work order number to be unique so as long as we don’t allow the user to drop the number to a point where there could potentially be a duplicate we should be ok, right?
+CC: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Nick Iwuc</strong> · 2026-09-15 18:54:19.674 UTC</p><div class="comment-body">@Andrew Blue @Raju Gupta @Taryn Krier The Figma has been updated.</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-15 00:53:11.507 UTC</p><div class="comment-body">@Nick Iwuc @Taryn Krier The WO settings page seems to look and behave a little different than other blocks where you can save. There is no read-only with an edit button that enables save and cancel. Instead, there is a constant save button that is a different color and size than other save buttons.
+[Attachment: image-20260915-005253.png]What should the behavior be here?</div></article></td></tr><tr class="bounced"><td><strong>CR-650</strong><div>Configure Work Order Categories and Custom Fields</div></td><td>2026-09-21 03:13:52.051 UTC</td><td>2026-09-23 19:20:06.866 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-650</h3><article><p><strong>Andrew Blue</strong> · 2026-09-23 19:20:04.339 UTC</p><div class="comment-body">Feedback from acceptance testing
+Everything looks good. The only request is that we show the same field types here that we do for entity category/classification. I’m not sure why the ticket originally called out a subset of field types. I’ve removed that blurb.
+If we can include those additional field types, we should be good!</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-22 20:04:20.279 UTC</p><div class="comment-body">@Kamlesh Gorasiya The video looks good. I’ll perform acceptance testing tomorrow when I get back home (I’m traveling the first part of this week). 
+The data type isn’t able to be edited because there is concern that changing the data type would be destructive to data already entered for this field on existing locations/assets. So that behavior is intentional.</div></article><article><p><strong>Taryn Krier</strong> · 2026-09-22 13:25:32.502 UTC</p><div class="comment-body">@Andrew Blue Yes, similar to the deactivate clarification seen in the video above in this comment thread.  Keep it clear for what they’re deleting.
+[Attachment: image-20260922-132448.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-652</strong><div>Create a Work Order from the Universal Base Template</div></td><td>2026-09-23 21:05:55.313 UTC</td><td>2026-09-25 19:27:38.307 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-652</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 19:27:36.735 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• The assigned to dropdown shouldn’t show pills when the dropdown is expanded. It should operate as a type-ahead multi-select dropdown. Once a user is selected, it should appear as a pill.
+• It should look like this:
+• [Attachment: Screenshot 2026-09-25 at 3.23.45 PM.png]Instead of:
+• [Attachment: Screenshot 2026-09-25 at 9.43.26 AM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-18 20:33:01.569 UTC</p><div class="comment-body">@Arpit Khandelwal You should be able to find all the colors for the status pills here:
+
+https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=601-4540&amp;t=WbzQ15ZEnE4s9sED-4cc: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Arpit Khandelwal</strong> · 2026-09-18 15:16:52.062 UTC</p><div class="comment-body">@Andrew Blue For the Status field also, we need the color labels for all available status options. In Figma, only three status options and their colors are currently shown. Could you please provide the color mapping for the remaining statuses as well ?</div></article></td></tr><tr class="bounced"><td><strong>CR-655</strong><div>View Work Order List</div></td><td>2026-09-16 06:12:56.850 UTC</td><td>2026-09-17 17:54:51.915 UTC</td><td>Bounced</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-655</h3><article><p><strong>Andrew Blue</strong> · 2026-09-17 17:54:48.394 UTC</p><div class="comment-body">Couple of new things I found today while trying to respond to Deepanshu.
+There is a weird formatting thing happening for selected items in a filter dropdown.
+[Attachment: Screenshot 2026-09-17 at 1.47.06 PM.png]On the Created Date filter, can we just move to straight showing the date range selector? Making the user check a checkbox when it’s the only thing they can do is kind of frustrating and doesn’t add any value.
+[Attachment: Screenshot 2026-09-17 at 1.46.18 PM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-17 17:52:55.075 UTC</p><div class="comment-body">@Deepanshu Srivastava I think Nick is trying to show the UX behavior in Figma, not the values to be displayed. Looks to me like showing it’s a multi-select filter, what hover state looks like, and then showing we should badge the number of records selected in the dropdown. The actual values for Priority should be defined in https://cloudpermit.atlassian.net/browse/CR-652. They are:
+• Priority (required)
+• Priority values are: 
+• Low
+• Medium
+• High
+• Critical
+Let’s rename the “Name” sort to “WO Name”.
+Instead of saying Entity in the sort by dropdown and in the filter, let’s say Asset/Location. 
+That’s a good question about what that Asset/Location picker should look like. @Nick Iwuc @Taryn Krier, I think I need your help here. We need to have a way to pick one or more assets/locations to filter down the work order list. And I almost think we need to provide a way to select a specific entity, or this entity and all it’s children (I want to see everything happening at Town Hall which includes it and all of it’s child floors, rooms, etc.)</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-09-17 14:15:42.604 UTC</p><div class="comment-body">@Andrew Blue 
+• The search is working fine. The “Untitled Work Order“ which was searched in the screenshot, is the default behavior of UI when workorder name is not present/null in the DB. So when you search “order“ it won’t return anything.
+• Searching by WO number is working. Search triggers after the user enters at least 3 characters (we have this functionality implemented already).
+• Priority sort has 3 types as per figma. Critical can be added though.
+• Ascending priority sort will then display critical too.
+• Descending priority sort is displaying medium as of now. It should display low. Will be fixed.
+• “Name“ is “Work Order Name“ in sort by dropdown. Can be renamed.
+• Sort by work order number is screen zoom out issue. It gets broken when screen is at 65% zoom out. Above that it works fine. (verified at local).
+
+[Attachment: image-20260917-141416.png]
+@Patrick Roy  @Manish Bhardwaj  @Nick Iwuc  CC</div></article></td></tr><tr class="bounced"><td><strong>CR-729</strong><div>Edit Location/Asset (Entity) Details</div></td><td>2026-09-14 20:04:11.403 UTC</td><td>2026-09-16 21:19:55.095 UTC</td><td>Bounced</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-729</h3><article><p><strong>Andrew Blue</strong> · 2026-09-16 21:19:54.051 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Don&#39;t show dash for empty description
+• As a pattern, don&#39;t show a dash for any empty field that doesn&#39;t have a label
+• If the field has a label then we can show the dash because it’s clear the dash is related to that field
+• Status only shows Active and Inactive
+• Status (required, defaulted to Active; options are: Purchased, Installed, Active, Inactive, Stolen, Decommissioned)
+• These should hopefully match the values already used in CityReporter for asset status
+• I can’t upload a .jpg file as an attachment or the image avatar for a location/asset. What file types are allowed?
+• Location geometry doesn&#39;t allow for placing points or drawing lines and polygons (screenshot)
+• [Attachment: Screenshot 2026-09-16 at 11.17.08 AM.png]
+• Update Condition Rating field so that 5 is the best and 1 is the worst. Invert the dropdown values so 5 appears at the top. Add verbiage to give context that 5 is the best and 1 is the worst
+• 5 - Excellent
+• 4 - Good
+• 3 - Fair
+• 2 - Poor
+• 1 - Critical
+• Update the display of the condition rating when in read-only mode
+• Instead of showing something like 3/5 show 5 stars with the stars filled in to represent the rating
+• A rating of 5 would show 5 filled in stars; a rating of 3 would show 3 filled in stars, etc.
+• The color of the stars should match the deep purple of the sidebar background
+• Condition history chart updates each time you change the rating and just shows a year as a placeholder
+• Anchor the chart to a daily changes. If the rating changes multiple times during a day, the chart would show the latest rating for that day
+• Legend at the bottom of the chart would reflect the day of the change
+• The chart shouldn’t show every day if there has been no change in rating. It should plot points for the days in which the rating did change
+• Condition history chart permanently shows a label
+• [Attachment: image-20260916-190024.png]
+• Remove Purchase Cost from Value History table
+• The purchase price won’t change but replacement cost and current value will
+• Updating the replacement cost for an entity that also had a current value just showed the replacement cost in the table. Shouldn’t it show both value, even though the current value didn’t change? The current implementation makes it look like current value went to 0 or something.
+• [Attachment: Screenshot 2026-09-16 at 12.05.50 PM.png]
+CC: @Patrick Roy @Taryn Krier @Nick Iwuc</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-10 14:26:14.451 UTC</p><div class="comment-body">@Raj Sojitra All of those fields should be optional. A user could enter in any of those dates or none of those dates. 
+CC: @Manish Bhardwaj @Patrick Roy @Pamela Liu</div></article><article><p><strong>Raj Sojitra</strong> · 2026-09-10 09:59:54.956 UTC</p><div class="comment-body">Hi @Andrew Blue  @Patrick Roy @Pamela Liu 
+Should we allow users to enter the installation date without providing the manufacturing and purchase dates, or vice versa? Or should all three dates be mandatory fields?
+[Attachment: image-20260910-095627.png]cc: @Manish Bhardwaj</div></article></td></tr><tr class="bounced"><td><strong>CR-811</strong><div>View Assets - Grid View</div></td><td>2026-08-31 06:42:21.320 UTC</td><td>2026-09-15 19:33:21.498 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-811</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 19:33:19.547 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)
+• Update the treatment of selected filters.
+• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+• Sort should move to the headers in the filter. Clicking the header should sort the table based off that column. Remove the sort by option from the filter bar
+• Only show clear filters when a filter has been selected
+• It should continue to show to the left of the filters but only show it if there is something to clear
+CC: @Nick Iwuc @Taryn Krier</div></article></td></tr><tr class="bounced"><td><strong>CR-1166</strong><div>1. List of Inspection Groups</div></td><td>2026-09-21 03:16:15.080 UTC</td><td>2026-09-25 20:37:26.714 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1166</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:37:25.062 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Default question type labels look strange and don&#39;t match what you see in CityReporter
+• [Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.15 PM.png]
+• Only show Clear filters when filters are enabled and move it to the left of the filter dropdowns</div></article></td></tr><tr class="bounced"><td><strong>CR-1171</strong><div>4. List of Inspection Forms</div></td><td>2026-09-16 05:59:59.412 UTC</td><td>2026-09-25 20:42:00.213 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1171</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:41:57.800 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Search doesn&#39;t search for contains, seems to only search for things that start wtih the search string
+• Move sort to the column headers and remove the sort by dropdown in the filters section
+• Only show Clear filters when a filter is applied and move that option to the left of the filter dropdowns</div></article></td></tr><tr class="bounced"><td><strong>CR-1354</strong><div>Entity Parent Picker control - No child entries shows</div></td><td>2026-09-14 05:26:52.030 UTC</td><td>2026-09-14 14:59:45.183 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1354</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:59:41.818 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see no child entries if I choose a bottom level node in the tree and then open the dropdown again.
+[Attachment: Screenshot 2026-09-14 at 10.58.28 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1357</strong><div>Entity parent picker - Show selected entity and breadcrumb</div></td><td>2026-09-14 05:26:49.509 UTC</td><td>2026-09-14 15:01:26.887 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1357</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 15:01:24.713 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see a breadcrumb if I type and search for an entity. I don’t see the new treatment described in this ticket.
+[Attachment: Screenshot 2026-09-14 at 11.00.33 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1449</strong><div>Create Location - Required field placement</div></td><td>2026-09-14 06:35:25.947 UTC</td><td>2026-09-14 14:33:29.034 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1449</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:33:27.739 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.
+[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1450</strong><div>Create Asset - Required field placement</div></td><td>2026-09-14 06:35:28.401 UTC</td><td>2026-09-14 14:32:24.124 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><h3>Comments before bounce — CR-1450</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:32:20.929 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.
+[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]</div></article></td></tr><tr class=""><td><strong>CR-386</strong><div>Change Category or Classification on an Existing Entity</div></td><td>2026-09-16 04:38:26.796 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-389</strong><div>Auto-generate ID</div></td><td>2026-09-09 16:50:00.320 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-442</strong><div>3. Edit an Inspection Group</div></td><td>2026-09-30 05:09:50.398 UTC</td><td>Not bounced in range</td><td>PR merged</td></tr><tr class=""><td><strong>CR-445</strong><div>6. View/Edit an Inspection Form &amp; Details tab</div></td><td>2026-09-23 03:51:46.958 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-638</strong><div>Spike - Investigate Adopting React for Cloudassets and evaluating replacement of Kendo UI and ThemeBuilder</div></td><td>2026-08-19 21:10:27.276 UTC</td><td>Not bounced in range</td><td>In Review</td></tr><tr class=""><td><strong>CR-651</strong><div>Configure Work Order Dropdown Options (Work Type, Trade)</div></td><td>2026-09-16 18:22:14.135 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-656</strong><div>Due Date Warning Indicator</div></td><td>2026-09-30 05:07:01.602 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-657</strong><div>Work Order Detail View/Edit</div></td><td>2026-09-30 05:06:58.026 UTC</td><td>Not bounced in range</td><td>PR merged</td></tr><tr class=""><td><strong>CR-658</strong><div>Manage the Work Order Status Lifecycle</div></td><td>2026-09-30 05:07:11.921 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-660</strong><div>Copy(clone) a Work Order</div></td><td>2026-09-30 05:06:53.723 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-670</strong><div>Initial Asset Hierarchy Backend design</div></td><td>2026-09-23 13:50:29.514 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-684</strong><div>Decouple Asset Form Group and Form from Class and Category</div></td><td>2026-09-15 16:09:09.570 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-829</strong><div>[API] Cloudassets — Asset List API</div></td><td>2026-08-25 05:56:29.806 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-1364</strong><div>Add logout button in Cloudasset</div></td><td>2026-09-10 08:32:11.843 UTC</td><td>Not bounced in range</td><td>Done</td></tr></tbody></table>
+</main></body></html>

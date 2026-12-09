@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.venv/
+*.log
+.env
+server/data/*.sqlite*
+tmp_*

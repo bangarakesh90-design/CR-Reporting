@@ -1,0 +1,291 @@
+{
+  "release": {
+    "id": "28005",
+    "name": "Cloudasset Phase 1",
+    "projectKey": "CR",
+    "startDate": "2026-08-08",
+    "releaseDate": "2026-09-30",
+    "released": false
+  },
+  "from": "2026-07-08",
+  "to": "2026-09-30",
+  "asOf": "2026-09-30T11:13:56.041Z",
+  "totalAcceptanceTickets": 39,
+  "bouncedTickets": 25,
+  "bounceRate": 64.1,
+  "tickets": [
+    {
+      "key": "CR-357",
+      "summary": "Define custom attributes at Asset Classification level",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-09T16:49:45.775Z",
+      "bouncedAt": "2026-09-11T15:16:23.424Z"
+    },
+    {
+      "key": "CR-358",
+      "summary": "Define custom attributes at Asset Category level",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-09T16:49:47.674Z",
+      "bouncedAt": "2026-09-11T15:16:01.068Z"
+    },
+    {
+      "key": "CR-359",
+      "summary": "Manage Asset Classifications",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:49:51.782Z",
+      "bouncedAt": "2026-09-11T20:56:35.234Z"
+    },
+    {
+      "key": "CR-360",
+      "summary": "Manage Asset Categories",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:50:04.878Z",
+      "bouncedAt": "2026-09-11T20:58:46.474Z"
+    },
+    {
+      "key": "CR-381",
+      "summary": "Create a Location Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-07T06:39:42.408Z",
+      "bouncedAt": "2026-09-10T18:47:03.884Z"
+    },
+    {
+      "key": "CR-382",
+      "summary": "Create an Asset Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:49:57.850Z",
+      "bouncedAt": "2026-09-10T18:48:26.344Z"
+    },
+    {
+      "key": "CR-385",
+      "summary": "Assign a Parent Entity",
+      "status": "Done",
+      "acceptedAt": "2026-08-26T11:14:50.480Z",
+      "bouncedAt": "2026-08-31T20:08:46.787Z"
+    },
+    {
+      "key": "CR-405",
+      "summary": "View Locations",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-08-20T16:44:01.150Z",
+      "bouncedAt": "2026-09-11T21:06:00.869Z"
+    },
+    {
+      "key": "CR-406",
+      "summary": "View Assets - Card View",
+      "status": "Done",
+      "acceptedAt": "2026-09-01T04:48:55.494Z",
+      "bouncedAt": "2026-09-11T21:12:02.488Z"
+    },
+    {
+      "key": "CR-407",
+      "summary": "View Assets Hierarchy",
+      "status": "Done",
+      "acceptedAt": "2026-09-11T05:07:24.137Z",
+      "bouncedAt": "2026-09-15T20:01:02.746Z"
+    },
+    {
+      "key": "CR-408",
+      "summary": "View Location/Asset (Entity) Detail",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-10T19:22:50.235Z",
+      "bouncedAt": "2026-09-14T19:52:12.064Z"
+    },
+    {
+      "key": "CR-441",
+      "summary": "2. Create an Inspection Group",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-23T05:50:50.413Z",
+      "bouncedAt": "2026-09-25T20:48:32.825Z"
+    },
+    {
+      "key": "CR-444",
+      "summary": "5. Create an Inspection Form",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-14T20:04:22.611Z",
+      "bouncedAt": "2026-09-25T20:57:36.397Z"
+    },
+    {
+      "key": "CR-649",
+      "summary": "Configure Work Order Number Prefix and Sequence",
+      "status": "Done",
+      "acceptedAt": "2026-09-11T06:40:19.607Z",
+      "bouncedAt": "2026-09-15T19:29:41.285Z"
+    },
+    {
+      "key": "CR-650",
+      "summary": "Configure Work Order Categories and Custom Fields",
+      "status": "Done",
+      "acceptedAt": "2026-09-21T03:13:52.051Z",
+      "bouncedAt": "2026-09-23T19:20:06.866Z"
+    },
+    {
+      "key": "CR-652",
+      "summary": "Create a Work Order from the Universal Base Template",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-23T21:05:55.313Z",
+      "bouncedAt": "2026-09-25T19:27:38.307Z"
+    },
+    {
+      "key": "CR-655",
+      "summary": "View Work Order List",
+      "status": "Bounced",
+      "acceptedAt": "2026-09-16T06:12:56.850Z",
+      "bouncedAt": "2026-09-17T17:54:51.915Z"
+    },
+    {
+      "key": "CR-729",
+      "summary": "Edit Location/Asset (Entity) Details",
+      "status": "Bounced",
+      "acceptedAt": "2026-09-14T20:04:11.403Z",
+      "bouncedAt": "2026-09-16T21:19:55.095Z"
+    },
+    {
+      "key": "CR-811",
+      "summary": "View Assets - Grid View",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-08-31T06:42:21.320Z",
+      "bouncedAt": "2026-09-15T19:33:21.498Z"
+    },
+    {
+      "key": "CR-1166",
+      "summary": "1. List of Inspection Groups",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-21T03:16:15.080Z",
+      "bouncedAt": "2026-09-25T20:37:26.714Z"
+    },
+    {
+      "key": "CR-1171",
+      "summary": "4. List of Inspection Forms",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-16T05:59:59.412Z",
+      "bouncedAt": "2026-09-25T20:42:00.213Z"
+    },
+    {
+      "key": "CR-1354",
+      "summary": "Entity Parent Picker control - No child entries shows",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T05:26:52.030Z",
+      "bouncedAt": "2026-09-14T14:59:45.183Z"
+    },
+    {
+      "key": "CR-1357",
+      "summary": "Entity parent picker - Show selected entity and breadcrumb",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T05:26:49.509Z",
+      "bouncedAt": "2026-09-14T15:01:26.887Z"
+    },
+    {
+      "key": "CR-1449",
+      "summary": "Create Location - Required field placement",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T06:35:25.947Z",
+      "bouncedAt": "2026-09-14T14:33:29.034Z"
+    },
+    {
+      "key": "CR-1450",
+      "summary": "Create Asset - Required field placement",
+      "status": "Done",
+      "acceptedAt": "2026-09-14T06:35:28.401Z",
+      "bouncedAt": "2026-09-14T14:32:24.124Z"
+    },
+    {
+      "key": "CR-386",
+      "summary": "Change Category or Classification on an Existing Entity",
+      "status": "Done",
+      "acceptedAt": "2026-09-16T04:38:26.796Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-389",
+      "summary": "Auto-generate ID",
+      "status": "Done",
+      "acceptedAt": "2026-09-09T16:50:00.320Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-442",
+      "summary": "3. Edit an Inspection Group",
+      "status": "PR merged",
+      "acceptedAt": "2026-09-30T05:09:50.398Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-445",
+      "summary": "6. View/Edit an Inspection Form & Details tab",
+      "status": "Done",
+      "acceptedAt": "2026-09-23T03:51:46.958Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-638",
+      "summary": "Spike - Investigate Adopting React for Cloudassets and evaluating replacement of Kendo UI and ThemeBuilder",
+      "status": "In Review",
+      "acceptedAt": "2026-08-19T21:10:27.276Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-651",
+      "summary": "Configure Work Order Dropdown Options (Work Type, Trade)",
+      "status": "Done",
+      "acceptedAt": "2026-09-16T18:22:14.135Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-656",
+      "summary": "Due Date Warning Indicator",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:07:01.602Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-657",
+      "summary": "Work Order Detail View/Edit",
+      "status": "PR merged",
+      "acceptedAt": "2026-09-30T05:06:58.026Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-658",
+      "summary": "Manage the Work Order Status Lifecycle",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:07:11.921Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-660",
+      "summary": "Copy(clone) a Work Order",
+      "status": "Acceptance testing",
+      "acceptedAt": "2026-09-30T05:06:53.723Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-670",
+      "summary": "Initial Asset Hierarchy Backend design",
+      "status": "Done",
+      "acceptedAt": "2026-09-23T13:50:29.514Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-684",
+      "summary": "Decouple Asset Form Group and Form from Class and Category",
+      "status": "Done",
+      "acceptedAt": "2026-09-15T16:09:09.570Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-829",
+      "summary": "[API] Cloudassets — Asset List API",
+      "status": "Done",
+      "acceptedAt": "2026-08-25T05:56:29.806Z",
+      "bouncedAt": null
+    },
+    {
+      "key": "CR-1364",
+      "summary": "Add logout button in Cloudasset",
+      "status": "Done",
+      "acceptedAt": "2026-09-10T08:32:11.843Z",
+      "bouncedAt": null
+    }
+  ]
+}

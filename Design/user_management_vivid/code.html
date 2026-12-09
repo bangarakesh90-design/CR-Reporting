@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management | Nexus Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#F26522",
+                    "primary-container": "#FFDBCF",
+                    "on-primary": "#FFFFFF",
+                    "on-primary-container": "#341000",
+                    "secondary": "#77574E",
+                    "on-secondary": "#FFFFFF",
+                    "secondary-container": "#FFDBCF",
+                    "on-secondary-container": "#2C160F",
+                    "tertiary": "#6C5D2F",
+                    "on-tertiary": "#FFFFFF",
+                    "tertiary-container": "#F6E1A7",
+                    "on-tertiary-container": "#231B00",
+                    "error": "#BA1A1A",
+                    "on-error": "#FFFFFF",
+                    "outline": "#85736E",
+                    "outline-variant": "#D8C2BC",
+                    "background": "#FFF8F6",
+                    "on-background": "#231917",
+                    "surface": "#FFF8F6",
+                    "on-surface": "#231917",
+                    "surface-variant": "#F5DED8",
+                    "on-surface-variant": "#53433F",
+                    "surface-container-highest": "#EEDDDA",
+                    "surface-container-high": "#F4E3E0",
+                    "surface-container": "#F9E9E5",
+                    "surface-container-low": "#FFF1ED",
+                    "surface-container-lowest": "#FFFFFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "container-margin": "24px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "sans": ["Inter", "sans-serif"],
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "data-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Shared Component COMPONENTS_9) -->
+<aside class="fixed left-0 top-0 flex flex-col h-screen w-64 border-r border-gray-200 bg-gray-50 z-50 pt-16 font-sans text-sm font-medium duration-200 ease-in-out">
+<div class="absolute top-4 left-0 w-full px-4 mb-4">
+<h1 class="text-lg font-bold text-gray-900">Project Nexus</h1>
+<p class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Enterprise Console</p>
+</div>
+<nav class="flex-1 mt-4">
+<div class="text-gray-600 hover:bg-gray-100 hover:text-orange-600 flex items-center px-4 py-3 border-l-4 border-transparent cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="uppercase tracking-wider text-xs">Dashboard</span>
+</div>
+<div class="text-gray-600 hover:bg-gray-100 hover:text-orange-600 flex items-center px-4 py-3 border-l-4 border-transparent cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="assignment">assignment</span>
+<span class="uppercase tracking-wider text-xs">Projects</span>
+</div>
+<!-- Active State: Users -->
+<div class="bg-white text-orange-600 border-l-4 border-orange-600 flex items-center px-4 py-3 shadow-sm cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+<span class="uppercase tracking-wider text-xs font-bold">Users</span>
+</div>
+<div class="text-gray-600 hover:bg-gray-100 hover:text-orange-600 flex items-center px-4 py-3 border-l-4 border-transparent cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="uppercase tracking-wider text-xs">Settings</span>
+</div>
+</nav>
+<div class="pt-4 border-t border-gray-200 space-y-1 mb-4">
+<div class="text-gray-600 hover:bg-gray-100 hover:text-orange-600 flex items-center px-4 py-3 border-l-4 border-transparent cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span>
+<span class="uppercase tracking-wider text-xs">Support</span>
+</div>
+<div class="text-gray-600 hover:bg-gray-100 hover:text-orange-600 flex items-center px-4 py-3 border-l-4 border-transparent cursor-pointer transition-all">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="uppercase tracking-wider text-xs">Log Out</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component COMPONENTS_9) -->
+<header class="flex justify-between items-center h-16 px-8 w-full sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm font-sans antialiased text-sm tracking-tight pl-72">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg" data-icon="search">search</span>
+<input class="bg-gray-50 border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search users..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-gray-600 font-medium hover:text-orange-600 transition-colors">Switch Project</button>
+<div class="flex items-center space-x-4 border-l border-gray-200 pl-6">
+<span class="material-symbols-outlined text-gray-500 cursor-pointer hover:text-orange-600 transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-gray-500 cursor-pointer hover:text-orange-600 transition-colors" data-icon="help">help</span>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-gray-200 cursor-pointer active:opacity-70 transition-opacity" data-alt="professional headshot of a software engineer in a clean modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsjraFF46rHyKt29rFrD4jh4vNvXXCKkkAdbcCtBGFRlbH5-xWjvTY0yFD655Nxi8nP0QKgLbRsxX2DKIa7jKf1fgg2JrNgnA1XNbwNPzqlAj4miZGCvs_DdF6-Q66Ilavhun-Sv_zVclhFVzKXhxP3zlpDmU7Sxfea8UMtpaTr3LPLHZQXNMfDyYkDvO24H5olHNxV1AygD_8IM2es70KDjgfSA4mFcgB8i7Td8KiukTBUB1ejiJJn50ZIdSWWNrrRdHdMIdU0zPj"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-4 min-h-screen bg-surface">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">User Management</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage enterprise access and permission levels for all system users.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-on-primary px-5 py-2.5 rounded-lg flex items-center space-x-2 shadow-sm transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg" data-icon="person_add">person_add</span>
+<span class="font-body-base text-body-base font-semibold">Add New User</span>
+</button>
+</div>
+<!-- Dashboard Stats Grid (Bento Style) -->
+<div class="grid grid-cols-12 gap-4 mb-8">
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-5 border border-outline-variant rounded-xl">
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-2 uppercase tracking-widest">Total Users</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl font-bold text-on-surface">1,284</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">+4%</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest p-5 border border-outline-variant rounded-xl">
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-2 uppercase tracking-widest">Active Now</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl font-bold text-on-surface">412</span>
+<div class="flex items-center space-x-1">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs text-on-surface-variant">Live</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 bg-surface-container-lowest p-5 border border-outline-variant rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1 uppercase tracking-widest">System Health</p>
+<p class="text-xs text-on-surface-variant">Permission sync active</p>
+</div>
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a man with a friendly expression in studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbMJkO3zHqpKlrPyjxwV6iEIBpq2qFSwCwjJaTeZo-Crtg90vex4qJN8rGGNSse9ZKngvzbWQ4L8EZV3H2V3JOtkda3jpIlamM2R6uopy6Rm3TWKgBnbWpxqLhc3zE9yifZdao31Sz3e0w0GJA84nYxl9g46KzaCffqwOJv9rnoVwQz0oN46_gTxCQ8TFCeM8Twt41QI5yWsltBf31T7m3GR9_omoYpA1Nv8fxSB2dSuyLFPtvPlaAwdwSkEE04K_bRXOjvghxPD_q"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a smiling woman with professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcbzTlmUZTbypbc6uX00Nb0AYD1R1KX3u6amNMqszGPr4fpL18-w79gDq--66Ro9DDkN7iRv7ro6A63-Zd8nJH_c0zZF3LtlVBDHREW80DiHxx3jJD5EyMyfsUX5dwg9BcyS9WeQHPkNRDPjtsRF-HOGn78OV-jkq2Tw0cCxN6X_aRhV_uw4lxD0J129fXZRQu1HATjTqKl34FuovJeB2otWnT_NaSgHmdIUNcSKa4bLT7P7Na4z4ssg6RvPJ7ykHgoDZCOEma94Xp"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a man with spectacles in an office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo5kIEiyRBpcgTINNFweYaoDCuV-y7l5bfspx8XylRlHnz191ZHnsl31Zt9BGhaCG6v12-yiLWSJq--7rw23IfM_7-yiUfMz5hi2z8tL6VBbCJXD8kIvltDa_hFNCuZtgQlz5wgFejY7ZMnthef8mfeXZMX5kcRposU9DGxqn3QRxet_qRqnwEpLwHcJ6U_aO03GKh6MzeohJsdtBw_DtI2ETlVU2Np-hXonkXKsc7Lsye0iPQ4qA_S2ZocMXKaj-9IiBpyblwUqO8"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+12</div>
+</div>
+</div>
+</div>
+<!-- Table Filter Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant border-b-0 rounded-t-xl p-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center space-x-4">
+<button class="flex items-center space-x-2 text-sm text-on-surface-variant px-3 py-1.5 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="flex items-center space-x-2 text-sm text-on-surface-variant px-3 py-1.5 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="sort">sort</span>
+<span>Sort</span>
+</button>
+</div>
+<div class="text-xs text-on-surface-variant">
+                Showing <span class="font-bold text-on-surface">1-10</span> of 1,284 users
+            </div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-b-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant uppercase">User Name</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant uppercase">Role</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant uppercase">Assigned Projects</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center">Status</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-primary font-bold">EM</div>
+<div>
+<p class="font-body-base text-body-base font-semibold text-on-surface">Elias Miller</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant text-xs lowercase">elias.m@nexus.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-tertiary/20">SuperUser</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Phoenix</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Starlight</span>
+<span class="text-[10px] text-on-surface-variant font-bold ml-1">+3</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                Active
+                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error/10 rounded-lg text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="person_off">person_off</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="professional portrait of a woman in a minimalist white studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc4vB8EkXZAWSOUHBQNAFHWD5mfyKMNCl02gEHhyvb4xm7dJmz_ZLO-NA40YFkoKv6x9Dg_rv6U_jrHnV2sQziYnFiLs7bk8BJcMtg66VVneA9vplvF57RHXI-UNUAVUj98zWA0bP_Erfkk5xoECdcEvCvZXdczuRg38u4qh446sAVZA9zRI36et6X5v5hIor63QMH5dSOh9PkvLLMcHVzdXkpodfHq4wH4oj9DA0tWmJYhFlfEo90N1WVb2esmSPuPUXemO9e1Os4"/>
+<div>
+<p class="font-body-base text-body-base font-semibold text-on-surface">Sarah Jenkins</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant text-xs lowercase">s.jenkins@nexus.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-primary/20">Project Lead</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Horizon</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                Active
+                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error/10 rounded-lg text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="person_off">person_off</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant font-bold">BK</div>
+<div>
+<p class="font-body-base text-body-base font-semibold text-on-surface">Brandon King</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant text-xs lowercase">bking@external.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-surface-container text-on-surface-variant border border-outline-variant">Viewer</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Aurora</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant mr-1.5"></span>
+                                Inactive
+                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-green-50 rounded-lg text-on-surface-variant hover:text-green-600 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="person_check">person_check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="close-up portrait of a man with a professional beard and smart casual attire in a bright office space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0M9PhQZ5jFq6qprsfkGTGS-IJz5VDiOzUeMdC1R0wAb8i-9afwnbSFyJwMtkQ5tAWxCTtw03BAo3QbjTPsiF9zLr1mGiMoW28w0C7oTHOvMiMOyUY0Za1hSFTN2miRV374KTiclFPe37XUQ0dysELy6Z3QZIlY8H5qo-Jafs6bSx53N6N1Fil_7m8klTbgmc7TAPtnZW6xivllRogXyGW4DZCkoJyb3DuB92qKBWEsG2jwGeDRZdrvlCgA0f4Pz-Kf3lsJNKOInE4"/>
+<div>
+<p class="font-body-base text-body-base font-semibold text-on-surface">Marcus Chen</p>
+<p class="font-data-mono text-data-mono text-on-surface-variant text-xs lowercase">m.chen@nexus.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-secondary-container text-on-secondary-container border border-secondary/20">Editor</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Starlight</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded">Phoenix</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error/10 text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                Deactivated
+                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container-high rounded-lg text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-green-50 rounded-lg text-on-surface-variant hover:text-green-600 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="person_check">person_check</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="text-xs text-on-surface-variant">Rows per page:</span>
+<select class="text-xs border-outline-variant rounded bg-surface-container-lowest py-1 text-on-surface">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center space-x-4">
+<div class="text-xs text-on-surface-variant">1-10 of 1,284</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container-high disabled:opacity-30 text-on-surface" disabled="">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Help / Info Section -->
+<div class="mt-8 grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-8 bg-primary/5 border border-primary/20 p-6 rounded-xl flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="info_outline">info</span>
+<div>
+<h4 class="font-bold text-on-surface text-sm mb-1">SuperUser Access Required</h4>
+<p class="text-on-surface-variant text-sm opacity-90 leading-relaxed">Only SuperUsers can deactivate accounts or modify user roles within the Enterprise Console. All administrative actions are logged in the Global Audit Trail for security compliance.</p>
+<button class="mt-3 text-primary font-bold text-xs flex items-center hover:underline">
+                        View Audit Log <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant p-6 rounded-xl">
+<h4 class="font-bold text-on-surface text-sm mb-4">Pending Requests</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface-variant">JW</div>
+<span class="text-xs font-medium text-on-surface">Julia Wong</span>
+</div>
+<span class="text-[10px] bg-tertiary-container/30 text-tertiary px-2 py-0.5 rounded font-bold uppercase">Pending</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface-variant">DB</div>
+<span class="text-xs font-medium text-on-surface">David Blake</span>
+</div>
+<span class="text-[10px] bg-tertiary-container/30 text-tertiary px-2 py-0.5 rounded font-bold uppercase">Pending</span>
+</div>
+<button class="w-full text-center py-2 text-xs font-bold text-primary border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors mt-2">View All Requests</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for mobile -->
+<div class="fixed bottom-6 right-6 md:hidden">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</button>
+</div>
+</body></html>

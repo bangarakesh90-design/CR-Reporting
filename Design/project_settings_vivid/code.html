@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-primary-fixed-variant": "#9c3b00",
+                    "secondary-container": "#f1f0f4",
+                    "on-background": "#1c1b1f",
+                    "secondary-fixed": "#e3e2e6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#832700",
+                    "on-secondary-container": "#1c1b1f",
+                    "outline": "#79767d",
+                    "tertiary-container": "#ffdbd0",
+                    "primary": "#f26522",
+                    "surface-container-highest": "#e6e1e5",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fef7ff",
+                    "on-tertiary-fixed": "#390c00",
+                    "primary-container": "#ffdbca",
+                    "surface-container": "#f3eff4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#331200",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#48464a",
+                    "primary-fixed": "#ffdbca",
+                    "on-error": "#ffffff",
+                    "tertiary": "#9e3100",
+                    "surface-dim": "#ded8e1",
+                    "inverse-primary": "#ffb68f",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e7e0eb",
+                    "on-surface": "#1c1b1f",
+                    "inverse-on-surface": "#f4eff4",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "on-surface-variant": "#49454f",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#410002",
+                    "surface-tint": "#f26522",
+                    "inverse-surface": "#313033",
+                    "on-primary-container": "#331200",
+                    "outline-variant": "#cac4cf",
+                    "surface-container-low": "#f7f2f7",
+                    "on-secondary-fixed": "#1c1b1f",
+                    "secondary-fixed-dim": "#c7c6ca",
+                    "on-tertiary-container": "#390c00",
+                    "primary-fixed-dim": "#ffb68f",
+                    "surface": "#fef7ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#eee9ee",
+                    "secondary": "#605d62"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "container-margin": "24px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "data-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar (Shared Component COMPONENTS_9) -->
+<header class="bg-white dark:bg-gray-900 font-sans antialiased text-sm tracking-tight docked full-width top-0 border-b border-gray-200 dark:border-gray-800 shadow-sm flex justify-between items-center h-16 px-8 w-full sticky top-0 z-50">
+<div class="flex items-center gap-xl">
+<span class="text-xl font-black text-orange-600 dark:text-orange-500">Project Pulse</span>
+<div class="hidden md:flex items-center space-x-md">
+<span class="cursor-pointer active:opacity-70 transition-opacity text-gray-600 dark:text-gray-400 font-medium hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Overview</span>
+<span class="cursor-pointer active:opacity-70 transition-opacity text-orange-600 dark:text-orange-500 font-bold border-b-2 border-orange-600 pb-1">Settings</span>
+<span class="cursor-pointer active:opacity-70 transition-opacity text-gray-600 dark:text-gray-400 font-medium hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Reports</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-xl pr-md py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search project..." type="text"/>
+</div>
+<button class="px-sm py-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="px-sm py-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Profile Avatar" class="h-full w-full object-cover" data-alt="professional headshot of a software architect in a clean studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOsm7lFDmI4pJCRaTeZ-2rgvmamq-U_YDkrGIt2g3WZzq5V0V93H3FGpjWZUTxDaoFeNgjAFlAZ8yNwpYT3VuRNfNCzH4uv7W6Bv9iP09mHtfJDGBbTcKsn0nR9hNJvB3eqIeB34IBoK1qKuoorpXheh8vnkUOk9CpEjUFOKrSsKEhkPmhoMbA8N00r3vVDU8PJoufqUDgQRSvyjbvo6FMIfn44Zhxyl9Bz2AOB1OZS-QhYi-sMb0i_H0Ox-XabiQIvZoSBP981DbR"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Shared Component COMPONENTS_9) -->
+<aside class="bg-gray-50 dark:bg-gray-950 fixed left-0 top-0 flex flex-col h-full pt-16 w-64 border-r border-gray-200 dark:border-gray-800 flat no shadows z-30 font-sans text-sm font-medium">
+<div class="mb-xl px-4 py-6">
+<div class="flex items-center gap-sm mb-xs">
+<span class="text-lg font-bold text-gray-900 dark:text-gray-100">Project Report</span>
+</div>
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Enterprise Analytics</span>
+</div>
+<nav class="flex-1">
+<a class="duration-200 ease-in-out text-gray-600 dark:text-gray-400 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="duration-200 ease-in-out text-gray-600 dark:text-gray-400 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="assignment">assignment</span>
+<span>Projects</span>
+</a>
+<a class="duration-200 ease-in-out text-gray-600 dark:text-gray-400 flex items-center px-4 py-3 border-l-4 border-transparent hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="group">group</span>
+<span>Users</span>
+</a>
+<a class="duration-200 ease-in-out bg-white dark:bg-gray-900 text-orange-600 border-l-4 border-orange-600 flex items-center px-4 py-3 shadow-sm" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="border-t border-gray-200 dark:border-gray-800 p-4 mt-auto space-y-1">
+<a class="duration-200 ease-in-out text-gray-600 dark:text-gray-400 flex items-center px-4 py-2 border-l-4 border-transparent hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-orange-600 transition-all text-xs" href="#">
+<span class="material-symbols-outlined mr-sm text-lg" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="duration-200 ease-in-out text-gray-600 dark:text-gray-400 flex items-center px-4 py-2 border-l-4 border-transparent hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-orange-600 transition-all text-xs" href="#">
+<span class="material-symbols-outlined mr-sm text-lg" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+<button class="w-full mt-4 py-2.5 px-4 bg-primary text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Project
+        </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 p-xl min-h-screen">
+<div class="max-w-5xl mx-auto space-y-lg py-12">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Project Settings</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Manage your project configurations and external service connections.</p>
+</div>
+<div class="bg-surface-container-low px-md py-sm rounded-xl border border-outline-variant flex items-center gap-md">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-outline">Last Sync</span>
+<span class="font-data-mono text-data-mono text-on-surface">Oct 24, 2023 • 14:32:05</span>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant"></div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+</div>
+<!-- Settings Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Section 1: Project Details -->
+<section class="col-span-12 lg:col-span-4 space-y-md">
+<div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm h-full">
+<div class="flex items-center gap-sm mb-lg pb-md border-b border-surface-container">
+<span class="material-symbols-outlined text-primary">info</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Project Details</h2>
+</div>
+<div class="space-y-lg">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Project Name</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg px-md py-2 text-body-base focus:ring-2 focus:ring-primary focus:border-primary" type="text" value="Nexus Cloud Core"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Description</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg px-md py-2 text-body-base focus:ring-2 focus:ring-primary focus:border-primary" rows="4">Core infrastructure services for the ProjectNexus enterprise environment. Managing high-latency data clusters and user authentication layers.</textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Jira Connection -->
+<section class="col-span-12 lg:col-span-8 space-y-md">
+<div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center justify-between mb-lg pb-md border-b border-surface-container">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Jira Connection</h2>
+</div>
+<span class="bg-primary-container text-on-primary-container px-sm py-xs rounded text-label-caps flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                            ACTIVE
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-lg mb-xl">
+<div class="col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Jira URL</label>
+<div class="relative">
+<input class="w-full bg-white border border-outline-variant rounded-lg pl-10 pr-md py-2 text-body-base focus:ring-2 focus:ring-primary focus:border-primary" type="text" value="https://projectnexus.atlassian.net"/>
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">link</span>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Project Key</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg px-md py-2 text-body-base focus:ring-2 focus:ring-primary focus:border-primary" type="text" value="NX-CORE"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">API Token</label>
+<div class="relative">
+<input class="w-full bg-white border border-outline-variant rounded-lg px-md py-2 text-body-base focus:ring-2 focus:ring-primary focus:border-primary" type="password" value="••••••••••••••••••••••••"/>
+<button class="absolute right-sm top-1/2 -translate-y-1/2 text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Connection Actions -->
+<div class="flex items-center justify-between p-md bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="text-body-sm text-secondary">Connection verified on Oct 24, 2023.</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-lg py-2 border border-outline-variant text-on-surface-variant bg-white rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-surface-container-low transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">notifications_active</span>
+                                Test Connection
+                            </button>
+<button class="px-lg py-2 bg-primary text-white rounded-lg font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-xs shadow-md">
+<span class="material-symbols-outlined text-sm">sync</span>
+                                Manual Sync
+                            </button>
+</div>
+</div>
+</div>
+<!-- Integration Stats Card -->
+<div class="grid grid-cols-3 gap-gutter">
+<div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Synced Issues</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-on-surface">1,402</span>
+<span class="text-primary font-data-mono text-xs mb-1 font-bold">+12 today</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Active Webhooks</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-on-surface">04</span>
+<span class="text-primary font-data-mono text-xs mb-1 font-bold">Healthy</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Avg Sync Time</span>
+<div class="flex items-end gap-sm">
+<span class="font-display-lg text-display-lg text-on-surface">1.2s</span>
+<span class="text-outline font-data-mono text-xs mb-1">Real-time</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Save/Cancel Actions -->
+<div class="col-span-12 pt-xl border-t border-outline-variant flex justify-end gap-md">
+<button class="px-xl py-3 border border-outline-variant text-on-surface-variant bg-white rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-surface-container-low transition-colors">
+                    Cancel Changes
+                </button>
+<button class="px-xl py-3 bg-primary text-white rounded-lg font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-opacity shadow-lg">
+                    Save Project Configuration
+                </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

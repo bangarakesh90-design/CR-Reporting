@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --interactive: #0f62fe;
+  --interactive-hover: #0353e9;
+  --interactive-active: #002d9c;
+  --bg: #f4f4f4;
+  --layer-01: #ffffff;
+  --layer-02: #f4f4f4;
+  --layer-03: #e0e0e0;
+  --text-primary: #161616;
+  --text-secondary: #525252;
+  --text-muted: #6f6f6f;
+  --border-subtle: #e0e0e0;
+  --border-strong: #8d8d8d;
+  --support-success: #24a148;
+  --support-warning: #f1c21b;
+  --support-error: #da1e28;
+  --support-info: #0043ce;
+  --focus: #0f62fe;
+  --shadow-low: 0 1px 2px rgba(0,0,0,0.08);
+  --shadow-medium: 0 4px 12px rgba(0,0,0,0.12);
+  --shell-bg: #161616;
+  --shell-border: #393939;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-surface text-on-surface;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Carbon-style focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Carbon inputs — bottom border only */
+  .carbon-input {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--layer-02);
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .carbon-input:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+    background: var(--layer-01);
+  }
+  .carbon-input:focus-within {
+    border-bottom-color: var(--interactive);
+  }
+
+  /* Carbon button base */
+  .carbon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 120ms ease;
+    text-decoration: none;
+  }
+  .carbon-btn-primary {
+    background: var(--interactive);
+    color: #fff;
+  }
+  .carbon-btn-primary:hover {
+    background: var(--interactive-hover);
+  }
+  .carbon-btn-primary:active {
+    background: var(--interactive-active);
+  }
+  .carbon-btn-secondary {
+    background: #393939;
+    color: #fff;
+  }
+  .carbon-btn-secondary:hover {
+    background: #4c4c4c;
+  }
+  .carbon-btn-ghost {
+    background: transparent;
+    color: var(--interactive);
+    border: 1px solid var(--interactive);
+  }
+  .carbon-btn-ghost:hover {
+    background: rgba(15,98,254,0.08);
+  }
+  .carbon-btn-danger {
+    background: var(--support-error);
+    color: #fff;
+  }
+  .carbon-btn-danger:hover {
+    background: #b81922;
+  }
+  .carbon-btn:disabled,
+  .carbon-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}

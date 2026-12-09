@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bounced Rate — Cloudasset Phase 1</title>
+<style>
+.analysis{padding:16px;border:1px solid #ddd;background:white;margin-bottom:16px}.analysis li{margin-bottom:12px}.analysis h4{margin-bottom:8px}.requirement-body{white-space:pre-wrap;overflow-wrap:anywhere}
+body{font:14px/1.5 system-ui,sans-serif;color:#161616;background:#fff;margin:0;padding:32px}main{max-width:1100px;margin:auto}h1{margin:0}h2{font-size:18px}h3{font-size:14px;margin:0 0 12px}.muted{color:#525252}.summary{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.metric{flex:1;min-width:170px;padding:18px;background:#f4f4f4;border:1px solid #ddd}.metric strong{display:block;font-size:32px}.rate{color:#0f62fe}.error{color:#a2191f}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;vertical-align:top;border:1px solid #ddd;padding:12px;overflow-wrap:anywhere}th{background:#eee}th:first-child{width:36%}.bounced{background:#fff1f1}.comments{background:#fafafa}article{padding:12px;background:white;border-left:3px solid #c6c6c6;margin:8px 0}article p{margin:0 0 8px;color:#525252}.comment-body{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{padding:0;font-size:11px}thead{display:table-header-group}article{break-inside:avoid}.summary{break-inside:avoid}}@media(max-width:600px){body{padding:12px}th,td{padding:6px;font-size:12px}}
+</style></head><body><main>
+<h1>Bounced Rate</h1><h2>Cloudasset Phase 1 (CR)</h2>
+<p>2026-07-08 to 2026-09-30 (inclusive, UTC)</p><p class="muted">Report refreshed 2026-09-30 11:33:03.004 UTC</p>
+<div class="summary"><div class="metric">Sent to Acceptance Testing<strong>39</strong></div><div class="metric">Tickets Bounced Back<strong>25</strong></div><div class="metric">Bounced Rate<strong class="rate">64.1%</strong></div></div>
+<p>25 ÷ 39 × 100.</p>
+<p class="muted">Each ticket is counted once. Bounced tickets must first enter Acceptance Testing and then Bounced within the selected dates. Current release tickets are used, excluding epics.</p>
+<p class="muted">Last three available comments at or before the first qualifying bounce, newest first. Comment text reflects its current version in Jira; later edits are marked.</p>
+<table><thead><tr><th>Ticket</th><th>Acceptance Testing (UTC)</th><th>Bounced (UTC)</th><th>Current Status</th></tr></thead><tbody><tr class="bounced"><td><strong>CR-357</strong><div>Define custom attributes at Asset Classification level</div></td><td>2026-09-09 16:49:45.775 UTC</td><td>2026-09-11 15:16:23.424 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>No comments are available at or before this bounce. The missing behavior and avoidability cannot be determined.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Cloudassets Administrator I want to define custom attributes at the asset classification level so that all assets of a specific classification capture fields unique to that type (e.g., flow rate and horsepower for Pumps) without cluttering records for other asset types.
+Feature Summary:
+System Administrators configure the category and classification taxonomy and define custom attributes. This configuration drives what fields appear when creating or editing any entity.
+Category management:
+• Create, edit, and deactivate categories.
+• Assign default entity type to a category (Location, Equipment). This default can be overridden at the classification level.
+• Define custom attributes at the category level.
+Classification management:
+• Create, edit, and deactivate classifications within a category.
+• Override entity type inherited from category if needed.
+• Define custom attributes at the classification level, in addition to any inherited from the category.
+​
+Deactivating a category or classification does not affect existing entities assigned to it. Deactivated categories and classifications are not available when creating new entities. Deactivating a category would make it so any classifications that are children of that category could not be found and used. Users should be prompted when deactivating a category or a classification.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• Add attribute
+• User can add a custom attribute to any classification by specifying:
+• Label (required)
+• Field type:
+• Check Box
+• Yes/No
+• Time
+• Date
+• Integer Number
+• Decimal Number
+• Text Box
+• Text Area
+• Phone Number
+• Notes with Pictures
+• Combo / Dropdown
+• including ability to define the list of selectable options
+• Image
+• Signature
+• Required or optional
+• Display order (relative to other custom attributes on the record)
+• Edit attribute
+• User can edit the label, required/optional setting, display order, and (for dropdowns) the option list of any existing custom attribute
+• Field type cannot be changed after creation (to prevent data type conflicts with existing values)
+• Label changes are reflected immediately on all entity forms and existing entity records
+• Adding new dropdown options makes them available immediately; existing values already saved on records are not affected
+• Remove attribute
+• User can remove a custom attribute from a classification
+• Before removal, system warns that existing data stored in this attribute on asset records will be permanently deleted
+• User must confirm before removal proceeds
+• After removal, the attribute no longer appears on entity creation or edit forms
+• Data previously stored in this attribute is removed from all existing entity records
+• Multiple custom attributes can be defined per classification
+• Attributes can be reordered within the classification
+• Display on asset entity
+• Classification-level attributes appear on entity forms only for entities assigned to that specific classification
+• Both category-level and classification-level attributes appear together on the entity form, with clear visual grouping
+• Category-level attributes always appear before classification-level attributes
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/s7oRmaRLNDsD2DRrORqa9C/CR-356-Asset-Categories-and-Classifications?node-id=1-1201&amp;t=4co7RgvtqEJBEvWK-0
+Acceptance Criteria:
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-357</h3><p>No comments available at or before this bounce.</p></td></tr><tr class="bounced"><td><strong>CR-358</strong><div>Define custom attributes at Asset Category level</div></td><td>2026-09-09 16:49:47.674 UTC</td><td>2026-09-11 15:16:01.068 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>The available comments do not provide unedited feedback from this Acceptance Testing period. They cannot establish what caused this bounce.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Cloudassets Administrator I want to define custom attributes at the asset category level so that all assets within that category capture additional data fields relevant to that infrastructure type.
+Feature Summary:
+System Administrators configure the category and classification taxonomy and define custom attributes. This configuration drives what fields appear when creating or editing any entity.
+Category management:
+• Create, edit, and deactivate categories.
+• Assign default entity type to a category (Location, Equipment). This default can be overridden at the classification level.
+• Define custom attributes at the category level.
+Classification management:
+• Create, edit, and deactivate classifications within a category.
+• Override entity type inherited from category if needed.
+• Define custom attributes at the classification level, in addition to any inherited from the category.
+​
+Deactivating a category or classification does not affect existing entities assigned to it. Deactivated categories and classifications are not available when creating new entities. Deactivating a category would make it so any classifications that are children of that category could not be found and used. Users should be prompted when deactivating a category or a classification.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Add attribute
+• User can add a custom attribute to any category by specifying:
+• Label (required)
+• Field type: 
+• Check Box
+• Yes/No
+• Time
+• Date
+• Integer Number
+• Decimal Number
+• Text Box
+• Text Area
+• Phone Number
+• Notes with Pictures
+• Combo / Dropdown
+• including ability to define the list of selectable options
+• Image
+• Signature
+• Required or optional
+• Display order (relative to other custom attributes on the record)
+• Edit attribute
+• User can edit the label, required/optional setting, display order, and (for dropdowns) the option list of any existing custom attribute
+• Field type cannot be changed after creation (to prevent data type conflicts with existing values)
+• Label changes are reflected immediately on all entity forms and existing entity records
+• Adding new dropdown options makes them available immediately; existing values already saved on records are not affected
+• Remove attribute
+• User can remove a custom attribute from a category
+• Before removal, system warns that existing data stored in this attribute on asset records will be permanently deleted
+• User must confirm before removal proceeds
+• After removal, the attribute no longer appears on entity creation or edit forms
+• Data previously stored in this attribute is removed from all existing entity records
+• Multiple custom attributes can be defined per category
+• Attributes can be reordered within the category
+• Display on asset entity
+• Saved attribute immediately appears on the entity creation and edit forms for all entities in that category
+• Attribute is clearly grouped/labeled as a custom field in the entity form
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/s7oRmaRLNDsD2DRrORqa9C/CR-356-Asset-Categories-and-Classifications?node-id=36-4951&amp;t=eKJ08KmuN81jczmX-0
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-358</h3><article><p><strong>Ravi Kumar Soni</strong> · 2026-08-18 14:27:15.390 UTC</p><div class="comment-body">Update: As discussed with @Manish Bhardwaj  and @Sushant Patil  , since the https://cloudpermit.atlassian.net/browse/CR-357 is very related to this, and having it done by 2 persons may cause conflict, and as @Sushant Patil  has already made changes around the same lines, so handing this over to @Sushant Patil .</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-14 15:37:58.369 UTC</p><div class="comment-body">@Andrew Blue Should be all set</div></article><article><p><strong>Andrew Blue</strong> · 2026-08-14 15:35:17.592 UTC</p><div class="comment-body">@Nick Iwuc Can you help out Ravi and grant him access to the Figma file for asset categories?
+CC:@Ravi Kumar Soni</div></article></td></tr><tr class="bounced"><td><strong>CR-359</strong><div>Manage Asset Classifications</div></td><td>2026-09-09 16:49:51.782 UTC</td><td>2026-09-11 20:56:35.234 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>The available comments do not provide unedited feedback from this Acceptance Testing period. They cannot establish what caused this bounce.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li><li>Comments edited after the bounce are displayed for context but excluded from the assessment because their historical wording is unknown.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Cloudassets Administrator I want to manage classifications within a category so that I can define the specific asset types within each category (e.g., Lift Station and Treatment Plant within Wastewater).
+Feature Summary:
+System Administrators configure the category and classification taxonomy and define custom attributes. This configuration drives what fields appear when creating or editing any entity.
+Category management:
+• Create, edit, and deactivate categories.
+• Assign default entity type to a category (Location, Asset, or Tracked Mobile). This default can be overridden at the classification level.
+• Define custom attributes at the category level.
+Classification management:
+• Create, edit, and deactivate classifications within a category.
+• Override entity type inherited from category if needed.
+• Define custom attributes at the classification level, in addition to any inherited from the category.
+Deactivating a category or classification does not affect existing entities assigned to it. Deactivated categories and classifications are not available when creating new entities. Deactivating a category would make it so any classifications that are children of that category could not be found and used. Users should be prompted when deactivating a category or a classification.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• Add Classification
+• Admin can create a new classification under any active category by providing:
+• Classification name (required, must be unique within its parent category)
+• Classification prefix (optional, used when the system generates the ID field)
+• Classification prefix can be blank and can be changed after creation
+• Default the prefix to the first 3 letters of the Classification name
+• Classification is saved and immediately available when creating or editing assets in that category
+• Classification name cannot be blank or duplicate an existing active classification name within the same category
+• Newly created classification appears in the classification list and references its parent category
+• Edit Classification
+• User can select any active classification and edit its name and/or prefix
+• Changes are reflected immediately wherever the classification is displayed
+• Changes to the category prefix update the ID of assets associated with this category to reflect this new prefix
+• Existing assets assigned to the classification now reflect the new name
+• Deactivate Classification
+• User can deactivate any active classification
+• Before deactivation, system displays a warning that the classification will no longer be available for new entity creation
+• User must confirm before deactivation proceeds
+• Deactivated classifications do not appear in the classification picker during asset creation or editing
+• Existing assets assigned to the deactivated classification retain their classification and all associated data
+• Deactivated classifications are visible in the admin list with a clear &quot;Inactive&quot; indicator and can be reactivated
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/s7oRmaRLNDsD2DRrORqa9C/CR-356-Asset-Categories-and-Classifications?node-id=1-1201&amp;t=4co7RgvtqEJBEvWK-0
+Acceptance Criteria:
+​
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+​
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-359</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 20:56:33.520 UTC · Edited 2026-09-11 20:57:55.781 UTC</p><div class="comment-body">Feedback from acceptance testing…
+When adding a classification, the prefix is not automatically added
+[Attachment: image-20260911-205504.png]When clicking the add classification button, can we put focus on the classification name textbox so the user doesn’t have to click into the modal. Entering the name is the only action available to the user with the modal being open.
+For status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-27 19:03:06.543 UTC</p><div class="comment-body">@Sushant Patil @Andrew Blue Will both categories and classifications have a prefix field?</div></article><article><p><strong>Sushant Patil</strong> · 2026-08-27 18:30:37.974 UTC</p><div class="comment-body">Hi @Nick Iwuc  @Andrew Blue 
+There seems to be a slight discrepancy between the requirements mentioned in the acceptance criteria and the screens provided in Figma. Could you please complete the table below to clarify which fields apply to each screen?
+	Category Detail View mode	Category Detail Edit mode	Classification Detail View Mode	Classification Detail Edit Mode	
+Prefix field					
+Description field					
+Also, could you help to clarify what the red marker right below the Details header represent in edit mode
+[Attachment: image-20260827-182915.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-360</strong><div>Manage Asset Categories</div></td><td>2026-09-09 16:50:04.878 UTC</td><td>2026-09-11 20:58:46.474 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible scope or design change</p><p><strong>Could it have been avoided?</strong> Cannot determine from the available evidence</p><p>1 feedback item identified. The feedback may reflect clarification or a changed expectation; confirm the original scope before treating it as a development omission.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> For status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 587800, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Cloudassets Administrator I want to manage asset categories so that I can establish the top-level groupings that organize our infrastructure (e.g., HVAC, Mechanical, Electrical, etc).
+Feature Summary:
+System Administrators configure the category and classification taxonomy and define custom attributes. This configuration drives what fields appear when creating or editing any entity.
+Category management:
+• Create, edit, and deactivate categories.
+• Assign default entity type to a category (Location, Asset, Tracked Mobile). This default can be overridden at the classification level.
+• Define custom attributes at the category level.
+Classification management:
+• Create, edit, and deactivate classifications within a category.
+• Override entity type inherited from category if needed.
+• Define custom attributes at the classification level, in addition to any inherited from the category.
+​
+Deactivating a category or classification does not affect existing entities assigned to it. Deactivated categories and classifications are not available when creating new entities. Deactivating a category would make it so any classifications that are children of that category could not be found and used. Users should be prompted when deactivating a category or a classification.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• Add Category
+• Admin can navigate to a Category &amp; Classification management area
+• List of categories should show active categories by default
+• Provide a way to filter the list to show inactive categories
+• User can create a new category by providing:
+• Category name (required, must be unique within the organization)
+• Category prefix (optional, used when the system generates the ID field)
+• Category prefix can be blank and can be changed after creation
+• Default the prefix to the first 3 letters of the Category name
+• Category is saved and immediately available when creating or editing an asset
+• Category name cannot be blank or duplicate an existing active category name
+• This includes deactivated categories
+• Prompt the user with a special error message if they try to create a category with the same name as a deactivated category
+• Newly created category appears in the category list in the admin area
+• Edit Category
+• User can select any active category and edit its name and/or prefix
+• Changes to category name are reflected immediately everywhere the category is displayed
+• Changes to the category prefix update the ID of assets associated with this category to reflect this new prefix
+• Deactivate Category
+• User can deactivate any active category
+• Before deactivation, system displays a warning that:
+• The category will no longer be available when creating new entities
+• All classifications within the category will also become unavailable for new entities
+• Existing assets assigned to the category are not affected
+• User must confirm the action before deactivation proceeds
+• Deactivated categories and their classifications do not appear in category/classification pickers during asset creation or editing
+• Existing assets that were assigned to the deactivated category retain their category assignment and all associated data
+• Deactivated categories are visible in the admin list with a clear &quot;Inactive&quot; status indicator and can be reactivated
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/s7oRmaRLNDsD2DRrORqa9C/CR-356-Asset-Categories-and-Classifications?node-id=1-1201&amp;t=4co7RgvtqEJBEvWK-0
+Acceptance Criteria:
+​
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+​
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-360</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 20:58:44.301 UTC</p><div class="comment-body">Feedback from acceptance testing…
+For status, instead of using active/inactive, please use enabled/disabled. I think we’ve moved to using the enabled/disabled verbiage after these first mockups were created in Figma.</div></article></td></tr><tr class="bounced"><td><strong>CR-381</strong><div>Create a Location Entity</div></td><td>2026-09-07 06:39:42.408 UTC</td><td>2026-09-10 18:47:03.884 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>The available comments do not provide unedited feedback from this Acceptance Testing period. They cannot establish what caused this bounce.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As an Administrator I want to create a Location entity with all required base fields so that I can establish the places that contain or provide context for our infrastructure assets.
+Feature Summary:
+All infrastructure, locations, facilities, equipment, components, and linear assets, are represented as a single Infrastructure Entity in the underlying data model. Entity type determines how the record behaves and in which UI context it appears.
+​This unified model enables a single relationship engine, a single inspection association model, a single work order association model, and consistent PM schedule attachment across all infrastructure types. It eliminates the duplication and fragmentation of the current module-based approach.
+​A Location is a place that contains or provides context for other infrastructure. Appears in the Locations UI context. Examples: buildings, parks, pump stations, water treatment plants, maintenance yards, sports fields. A Location can be the parent of other Locations or of Equipment entities.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• User can initiate entity creation from the Locations list
+• Entity Type field is defaulted to Location and is not presented to the user
+• The user is presented with a short form of core and required fields and upon completion of that form, the asset is created and the user is taken to that assets detail page
+• Fields presented on the short form are:
+• Name (required)
+• Asset Tag (optional)
+• Parent (optional)
+• Category (required, filtered to categories with default entity type of Location)
+• Give the ability to create a Category on the fly if the searched for value is not found
+• Take the first 3 letters of the Category Name and use that as the Category Prefix
+• Classification (required, filtered to active classifications within the selected category)
+• Give the ability to create a Classification on the fly if the searched for value is not found
+• Parent Category for the Classification is the selected Category
+• Take the first 3 letters of the Classification Name and use that as the Classification Prefix
+• Department (required)
+• Create location and Cancel buttons appear at the bottom of this short form
+• Cancel closes the modal short form
+• Create location button saves the asset and navigates the user to the detail page for that specific asset
+• For reference, when creating or editing an Location these are the base and extended fields and their requirement configuration:
+• Name (required)
+• Entity Type (required)
+• ID (required, system generated - see CR-389)
+• Asset Tag (optional)
+• If an Asset Tag is provided, the system validates that it is unique across all entities in the organization (regardless of category, classification, or entity type)
+• If a duplicate Asset Tag is entered, the system displays an inline validation error before the user can save
+• The error message clearly identifies that the Asset Tag is already in use and indicates which entity holds it (name and System ID) so the user can resolve the conflict
+• If no Asset Tag is provided, the system will generate one based on CR-389
+• Category (required, filtered to categories with default entity type of Location)
+• Classification (required, filtered to active classifications within the selected category)
+• Department (required, from configured department list)
+• Status (required, defaulted to Active; options are: Purchased, Installed, Active, Inactive, Stolen, Decommissioned)
+• Description (free text, optional)
+• Purchase Date, Install Date (optional)
+• Purchase Cost, Replacement Cost, Current Value (optional)
+• Physical Assessment, Demand Assessment, Functional Assessment (dropdown, optional)
+• Condition Rating (1–5 scale, optional)
+• Estimated Service Life (in months or years, optional)
+• Geometry Type (Point, Linear, Polygon)
+• Geometry Data (coordinates or geometry input, optional at creation)
+• User can select a Geometry Type on the entity record: Point, Linear, or Polygon
+• Based on geometry type selected, the appropriate coordinate/geometry input is presented:
+• Point: single coordinate (latitude/longitude)
+• Linear: polyline geometry input
+• Polygon: polygon boundary geometry input
+• Geometry data is optional — an entity can be saved without geometry
+• If Geometry type is the same between the parent and the child, default the Geometry data of the child to be the Geometry data parent
+• Geometry type and data can be edited after creation
+• Location specific fields are presented:
+• Address (street, city, state/province, zip code)
+• Contacts
+• Custom attributes for the selected category and classification are dynamically displayed
+• Parent entity can be chosen
+• Filtered to other location entities (a Location can’t be a child of an asset/piece of equipment)
+• Validate no loops in the relationship tree (a child can’t be the parent of it’s parent)
+• No limit to the depth of the asset hierarchy
+• On save, system generates an immutable System ID
+• Remaining Service Life and End of Life Date are calculated automatically from Install Date and Estimated Service Life if both are provided
+• Remaining Service Life is displayed on the entity detail view and calculated as: Estimated Service Life minus the time elapsed since Install Date
+• End of Life Date is displayed and calculated as: Install Date plus Estimated Service Life
+• Both fields update automatically when Install Date or Estimated Service Life is edited
+• If either Install Date or Estimated Service Life is not provided, the calculated fields display a clear indicator (e.g., &quot;Not enough data&quot;) rather than an error or blank
+• Remaining Service Life displays in the same unit (months or years) as Estimated Service Life was entered
+• Saved entity appears in the Locations UI context
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=395-6711&amp;t=cXWvC9NRerlz77yT-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-381</h3><article><p><strong>Patrick Roy</strong> · 2026-08-07 16:39:18.773 UTC</p><div class="comment-body">@Stephen Neale @Manish Bhardwaj I believe I had addressed that in this ticket https://cloudpermit.atlassian.net/browse/CR-812 and had asked you to review it and split it up into subtickets if needed https://cloudpermit.slack.com/archives/D0ASMRMD3E3/p1785250466319579 The ticket is still waiting on development. Let me know if there is anything missing there.</div></article><article><p><strong>Andrew Blue</strong> · 2026-08-07 16:04:06.984 UTC</p><div class="comment-body">@Manish Bhardwaj The create modal should only show Name, Asset Tag, Parent, Category, Classification, and Department. The section in the ticket that shows all fields was meant to be there for a reference as you look to build out the data model for assets/locations.</div></article><article><p><strong>Manish Bhardwaj</strong> · 2026-08-07 14:57:53.137 UTC</p><div class="comment-body">Hi @Andrew Blue , @Patrick Roy , @Nick Iwuc 
+
+Need clarification about the ticket scope. The description lists many fields, but the Figma shows only Name, Asset Tag, Parent Category, Classification, and Department. Should the ticket include only these fields for creation now, or will it include other fields not shown in Figma? Please clarify.
+
+Thanks</div></article></td></tr><tr class="bounced"><td><strong>CR-382</strong><div>Create an Asset Entity</div></td><td>2026-09-09 16:49:57.850 UTC</td><td>2026-09-10 18:48:26.344 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>The available comments do not provide unedited feedback from this Acceptance Testing period. They cannot establish what caused this bounce.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As an Administrator I want to create an Asset entity with all required base fields so that I can establish the places that contain or provide context for our infrastructure assets.
+Feature Summary:
+All infrastructure, locations, facilities, equipment, components, and linear assets, are represented as a single Infrastructure Entity in the underlying data model. Entity type determines how the record behaves and in which UI context it appears.​
+This unified model enables a single relationship engine, a single inspection association model, a single work order association model, and consistent PM schedule attachment across all infrastructure types. It eliminates the duplication and fragmentation of the current module-based approach.​
+An Asset is a maintained thing. Appears in the Assets UI context. Examples: pumps, generators, vehicles, signs, playground equipment, control panels, motors. An Asset can be the parent of other Asset entities (components). Assets are associated with a Location through a located-at relationship.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• User can initiate entity creation from the Assets list
+• Entity Type field is defaulted to Asset and not presented to the user
+• The user is presented with a short form of core and required fields and upon completion of that form, the asset is created and the user is taken to that assets detail page
+• Fields presented on the short form are:
+• Name (required)
+• Asset Tag (optional)
+• Parent (optional)
+• Category (required)
+• Give the ability to create a Category on the fly if the searched for value is not found
+• Take the first 3 letters of the Category Name and use that as the Category Prefix
+• Classification (required, filtered to active classifications within the selected category)
+• Give the ability to create a Classification on the fly if the searched for value is not found
+• Parent Category for the Classification is the selected Category
+• Take the first 3 letters of the Classification Name and use that as the Classification Prefix
+• Department (required)
+• Create asset and Cancel buttons appear at the bottom of this short form
+• Cancel closes the modal short form
+• Create asset button saves the asset and navigates the user to the detail page for that specific asset
+• For reference, when creating or editing an asset these are the base and extended fields and their requirement configuration:
+• Name (required)
+• Entity Type (required)
+• ID (required, system generated - see CR-389)
+• Asset Tag (optional)
+• If an Asset Tag is provided, the system validates that it is unique across all entities in the organization (regardless of category, classification, or entity type)
+• If a duplicate Asset Tag is entered, the system displays an inline validation error before the user can save
+• Category (required)
+• Classification (required, filtered to active classifications within the selected category)
+• Department (required, from configured department list)
+• Status (required, defaulted to Active; options are: Purchased, Installed, Active, Inactive, Stolen, Decommissioned)
+• Description (free text, optional)
+• Purchase Date, Install Date (optional)
+• Purchase Cost, Replacement Cost, Current Value (optional)
+• Physical Assessment, Demand Assessment, Functional Assessment (dropdown, optional)
+• Condition Rating (1–5 scale, optional)
+• Estimated Service Life (in months or years, optional)
+• Geometry Type (Point, Linear, Polygon)
+• Geometry Data (coordinates or geometry input, optional at creation)
+• User can select a Geometry Type on the entity record: Point, Linear, or Polygon
+• Based on geometry type selected, the appropriate coordinate/geometry input is presented:
+• Point: single coordinate (latitude/longitude)
+• Linear: polyline geometry input
+• Polygon: polygon boundary geometry input
+• Geometry data is optional — an entity can be saved without geometry
+• If Geometry type is the same between the parent and the child, default the Geometry data of the child to be the Geometry data parent
+• Geometry type and data can be edited after creation
+• Tracked Mobile? (flag to denote the asset is tracked, optional, defaulted to no)
+• Asset specific fields are presented:
+• Warranty Number (optional)
+• Warranty Expiration (optional)
+• Serial (optional)
+• Manufacturer (optional)
+• Make (optional)
+• Model (optional)
+• If the Asset is flagged as Tracked Mobile, Tracked Mobile fields are presented:
+• Tracker Info / ESN (optional)
+• Tracker Number — unique ID for the tracking device (optional)
+• Phone Number — cellular number associated with the tracking device (optional)
+• Parent entity can be chosen
+• Filters to valid parent types: another Location or another Equipment entity
+• Validate no loops in the relationship tree (a child can’t be the parent of it’s parent)
+• No limit to the depth of the asset hierarchy
+• Custom attributes for the selected category and classification are dynamically displayed
+• On save, system generates an immutable System ID
+• Remaining Service Life and End of Life Date are calculated automatically from Install Date and Estimated Service Life if both are provided
+• Remaining Service Life is displayed on the entity detail view and calculated as: Estimated Service Life minus the time elapsed since Install Date
+• End of Life Date is displayed and calculated as: Install Date plus Estimated Service Life
+• Both fields update automatically when Install Date or Estimated Service Life is edited
+• If either Install Date or Estimated Service Life is not provided, the calculated fields display a clear indicator (e.g., &quot;Not enough data&quot;) rather than an error or blank
+• Remaining Service Life displays in the same unit (months or years) as Estimated Service Life was entered
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=395-6711&amp;t=cXWvC9NRerlz77yT-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-382</h3><article><p><strong>Raj Sojitra</strong> · 2026-08-07 13:16:53.516 UTC</p><div class="comment-body">[Attachment: Screenshot 2026-08-05 190204.png][Attachment: Screenshot 2026-08-05 190149.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-385</strong><div>Assign a Parent Entity</div></td><td>2026-08-26 11:14:50.480 UTC</td><td>2026-08-31 20:08:46.787 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine</p><p>The available comments do not provide unedited feedback from this Acceptance Testing period. They cannot establish what caused this bounce.</p>
+
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator I want to assign a parent entity when creating or editing an asset so that I can express the physical containment or logical grouping relationship between infrastructure entities.
+Feature Summary:
+All infrastructure, locations, facilities, equipment, components, and linear assets, are represented as a single Infrastructure Entity in the underlying data model. Entity type determines how the record behaves and in which UI context it appears.
+​
+This unified model enables a single relationship engine, a single inspection association model, a single work order association model, and consistent PM schedule attachment across all infrastructure types. It eliminates the duplication and fragmentation of the current module-based approach.
+​
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Parent entity picker is available on the create and edit forms for all entity types
+• Picker allows the user to browse the hierarchy and search by name
+• Search should return results that match the search term and expand the tree to the returned node(s)
+• Picker filters valid parent options based on relationship rules:
+• A Location can be a child of another Location only
+• A Location cannot be a child of an Asset entity
+• Assets can be a child of a Location or another Asset entity
+• The system prevents loops — an entity cannot be assigned a parent that is itself a descendant of the entity being edited
+• Assigning a parent moves the entity into the hierarchy under that parent
+• When a parent is changed, all of that entity&#39;s children move with it
+• An entity can be saved without a parent (top-level entity)
+• This should be designed to be re-usable
+• There will be a need to choose an location/asset entity on a work order
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=780-11705&amp;t=cXWvC9NRerlz77yT-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-385</h3><article><p><strong>Kunal Behl</strong> · 2026-08-26 11:09:34.661 UTC</p><div class="comment-body">I have verified this using CR-810_Kendo_Rebuild_QA with the Jun 11 schema, tested across different scenarios, and it looks good. I&#39;ve documented the detailed observations here: https://cloudpermit.atlassian.net/browse/CR-1239 .
+Test cases are added in https://cloudpermit.atlassian.net/browse/CR-1238 
+Hence moving to acceptance testing 
+CC - @Csilla Csépke Kykkänen @Pamela Liu</div></article></td></tr><tr class="bounced"><td><strong>CR-405</strong><div>View Locations</div></td><td>2026-08-20 16:44:01.150 UTC</td><td>2026-09-11 21:06:00.869 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>5 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in park doesn&#39;t return all records that contain park, only returns records that start with park)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587801, shown below.</p></li><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 587801, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587801, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Sort in grid mode should move to the table headers</p><p><strong>Requirement comparison:</strong> Description: “• Sort moves to the table headers instead of beside the search/filter bar”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587801, shown below.</p></li><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> Nick has updated Figma to reflect this. It seems that fields except ID are sortable. Please make the ID also sortable in the table.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 587801, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member I want to navigate to a view of Locations view so that I can browse infrastructure from the perspective that matches my task, either finding a place or finding a thing.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• The main navigation includes two distinct entry points: &quot;Locations&quot; and &quot;Assets&quot;
+• The active context (Locations or Assets) is clearly indicated in the navigation UI
+• Show a primary button with a call to action to add a location
+• Show a secondary button to export the list of locations
+• Provide a way to flip between card view and table/data grid view
+• Default is a card view
+• Provide a way to search sort, and filter the records displayed
+• Search
+• Searches based off name or asset tag and returns records that match
+• Sort
+• Card view sort by:
+• Name (A-Z and Z-A)
+• Last Updated Date (Newest to Oldest and Oldest to Newest)
+• Grid View:
+• Sort moves to the table headers instead of beside the search/filter bar
+• Clicking a table header sorts the table based off the values in that column
+• Filter
+• Fields to filter by:
+• Category and Classification
+• Status
+• Has Faults
+• Has Open Work Orders
+• Location view displays Location entities (entity type = Location) in a card view or a table/data grid
+• Fields to display:
+• ID
+• Asset Tag
+• Asset Status
+• Name
+• Category
+• Classification
+• Number of open work orders
+• Next inspection date
+• Number of outstanding faults
+• Card View
+• Displays an uploaded image of the Location with other fields below
+• What to display if the entity doesn’t have a picture
+• Show the icon used when the classification is created
+• If no icon for the classification, show first couple of letters of the name in a circle
+• Whole card is clickable to drill into the location detail page
+• Cards would load with an infinite scroll paradigm where additional cards are loaded as the last loaded cards appear on the screen
+• Show 20 at a time and then load as the user scrolls
+• Grid View
+• Fields are shown in a data table
+• Show 20 records at a time with pagination to move through the list
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=500-8287&amp;p=f&amp;t=riHAlkUT0SYbI1Bj-0
+Acceptance Criteria:
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-405</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 21:05:59.022 UTC</p><div class="comment-body">Feedback from acceptance testing…
+Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in park doesn&#39;t return all records that contain park, only returns records that start with park)
+After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.
+• Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+Sort in grid mode should move to the table headers
+• Nick has updated Figma to reflect this. It seems that fields except ID are sortable. Please make the ID also sortable in the table.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-09-11 17:21:26.459 UTC</p><div class="comment-body">@Andrew Blue @Kunal Behl @Taryn Krier  Here is an example of sorted headers (ascending and descending). The Figma has been updated to reflect.
+[Attachment: Screenshot 2026-09-11 at 1.18.50 PM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-08 20:00:40.319 UTC</p><div class="comment-body">@Kunal Behl When in grid view, I think sort should move to the table headers. I believe that’s what we’ve talked about in the past. @Nick Iwuc  what do you think? I think the mocks showing a sort by in the filter bar may just be a carry over from the card view. Maybe?
+
+As for the header having some sort of different treatment, I’m not sure any of our mocks show the header having a different color or treatment.
+CC: @Taryn Krier</div></article></td></tr><tr class="bounced"><td><strong>CR-406</strong><div>View Assets - Card View</div></td><td>2026-09-01 04:48:55.494 UTC</td><td>2026-09-11 21:12:02.488 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>5 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587802, shown below.</p></li><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 587802, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587802, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Categories associated to Locations show up in the filter. It should only show categories associated to assets</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587802, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> The category dropdown doesn’t show a scrollbar and goes off the screen</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587802, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member I want to navigate to a view of Assets so that I can browse infrastructure from the perspective that matches my task, either finding a place or finding a thing.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• The main navigation includes two distinct entry points: &quot;Locations&quot; and &quot;Assets&quot;
+• The active context (Locations or Assets) is clearly indicated in the navigation UI
+• Show a primary button with a call to action to add an asset
+• Show a secondary button to export the list of assets
+• Provide a way to flip between card view and table/data grid view
+• Default is a card view
+• Provide a way to search sort, and filter the records displayed
+• Search
+• Searches based off name or asset tag and returns records that match
+• Sort
+• Card view sort by:
+• Name (A-Z and Z-A)
+• Last Updated Date (Newest to Oldest and Oldest to Newest)
+• Grid View:
+• Sort moves to the table headers instead of beside the search/filter bar
+• Clicking a table header sorts the table based off the values in that column
+• Filter
+• Fields to filter by:
+• Category and Classification
+• Status
+• Has Faults
+• Has Open Work Orders
+• Asset view displays Asset entities (entity type = Asset) in a card view or a table/data grid
+• Fields to display:
+• ID
+• Asset Tag
+• Asset Status
+• Name
+• Category
+• Classification
+• Number of open work orders
+• Next inspection date
+• Number of outstanding faults
+• Card View
+• Displays an uploaded image of the Asset with other fields below
+• What to display if the entity doesn’t have a picture
+• Show the icon used when the classification is created
+• If no icon for the classification, show first couple of letters of the name in a circle
+• Whole card is clickable to drill into the asset detail page
+• Cards would load with an infinite scroll paradigm where additional cards are loaded as the last loaded cards appear on the screen
+• Show 20 at a time and then load as the user scrolls
+• Grid View
+• Fields are shown in a data table
+• Show 20 records at a time with pagination to move through the list
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=500-8287&amp;p=f&amp;t=3FzWZzF7BH21Jt1S-0
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-406</h3><article><p><strong>Andrew Blue</strong> · 2026-09-11 21:12:01.636 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)
+• After talking with @Nick Iwuc and @Taryn Krier, I think we need to update the treatment of selected filters.
+• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+• Categories associated to Locations show up in the filter. It should only show categories associated to assets
+• The category dropdown doesn’t show a scrollbar and goes off the screen
+• [Attachment: image-20260911-211155.png]</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-26 20:08:42.048 UTC</p><div class="comment-body">@Raj Sojitra I’ll update the components to show both ID and Asset Tag as well as some other considerations.</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-26 15:06:59.933 UTC</p><div class="comment-body">@Raj Sojitra Added!</div></article></td></tr><tr class="bounced"><td><strong>CR-407</strong><div>View Assets Hierarchy</div></td><td>2026-09-11 05:07:24.137 UTC</td><td>2026-09-15 20:01:02.746 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>10 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> Clicking a location navigates to list of locations instead of detail page for that specific location</p><p><strong>Requirement comparison:</strong> Description: “• Clickable to navigate to the location/asset detail page”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Increase indent for children that don&#39;t have additional children</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Basically add the space of the chevron to better show that a record is a child if it also doesn’t have a child</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Bold matching search term in search results when you hit enter</p><p><strong>Requirement comparison:</strong> Description: “• In the case of a search returning all matching entities (user hits enter), the pill would be the search term itself”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Bold matching search in dropdown and fix weird space issue</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> In the search result dropdown, should truncate the item if there isn’t enough room to display</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Show root, immediate parent, and then the matching search term</p><p><strong>Requirement comparison:</strong> Description: “• Hitting enter would execute a search that returns all entities that match the search term”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Wrap in the dropdown if necessary</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> Searching field returns a record that doesn’t match</p><p><strong>Requirement comparison:</strong> Description: “• Search dynamically loads a list of matching records in a dropdown”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 588001, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Searched for Bases, which is a child of Middle Creek Field 3. Bases is returned even though it doesn’t match the search term. It’s parent does, but that entity itself does not match</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588001, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member I want to browse assets and locations in an expandable hierarchy tree so that I can understand the structure of our infrastructure and navigate to the entity I need.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• The main navigation includes an entry point for the Asset Hierarchy
+• The hierarchy is displayed as an expandable/collapsible tree or list structure
+• Fields to display
+• Name
+• Clickable to navigate to the location/asset detail page
+• Entity Type
+• Category
+• Classification
+• Status
+• Top-level entities (those with no parent) are shown at the root of the tree
+• Load a certain number of entities at a time and then use an infinite scroll mechanism to load additional root entities
+• Show a loading mechanism to give the user a visual indication that something is loading
+• Each node in the tree can be expanded to reveal its direct children
+• Hierarchy nodes load lazily and children are fetched when a node is expanded, not all at once on page load
+• Each node can be collapsed to hide its children
+• Both Locations and Assets appear in a unified tree. For example, a pump station (Location) and its child pumps (Equipment) are visible in the same tree view
+• Search functionality provided at the top of the tree list
+• Search dynamically loads a list of matching records in a dropdown
+• Minimum of 3 characters to begin search
+• Matching entity names or IDs are highlighted
+• Also show the system generated ID in parentheses after the name to help users
+• Dropdown shows the breadcrumb leading to the matched item
+• Shows entities predecessors with entity names and chevron between
+• If length of predecessors is too long, show the first and last with “…” between
+• User could select a single item out of the dropdown and the hierarchy view reflects that single entity
+• Hitting enter would execute a search that returns all entities that match the search term
+• Tree is expanded to display the matching entity and no further
+• Actual entity node is not expanded to display the matching entities children
+• Once search is executed, show a pill beneath search bar
+• In the case of a single entity being selected, the pill is the breadcrumb leading to the selected item
+• In the case of a search returning all matching entities (user hits enter), the pill would be the search term itself
+• The pill has a mechanism to dismiss the pill which would reset the hierarchy view
+• Provide a button beside the search bar to collapse all expanded nodes back to the original hierarchy view that shows root level nodes
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-356-Asset-Categories-and-Classifications?node-id=122-2233&amp;t=yK8RDXOUDWMpy7VQ-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-407</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 20:00:59.729 UTC</p><div class="comment-body">Feedback from acceptance testing:
+• Clicking a location navigates to list of locations instead of detail page for that specific location
+• Increase indent for children that don&#39;t have additional children
+• Basically add the space of the chevron to better show that a record is a child if it also doesn’t have a child
+• [Attachment: image-20260915-195530.png]
+• On search:
+• Bold matching search term in search results when you hit enter
+• Bold matching search in dropdown and fix weird space issue
+• [Attachment: Screenshot 2026-09-14 at 8.59.25 PM.png]
+• In the search result dropdown, should truncate the item if there isn’t enough room to display
+• Show root, immediate parent, and then the matching search term
+• Wrap in the dropdown if necessary
+• Examples
+• Overflow
+• [Attachment: image-20260915-195945.png]
+• Searching field returns a record that doesn’t match
+• Searched for Bases, which is a child of Middle Creek Field 3. Bases is returned even though it doesn’t match the search term. It’s parent does, but that entity itself does not match
+• [Attachment: Screenshot 2026-09-15 at 10.11.48 AM.png]
+CC: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-09-07 06:59:28.846 UTC</p><div class="comment-body">Moving this ticket for manual testing. The dependent ticket, CR-1285, is closed.
+
+@Manish Bhardwaj CC</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-08-10 13:39:15.433 UTC</p><div class="comment-body">Hi have tested the ticket and recorded my observations below:
+
+ Navigation
+• [Y] Asset Hierarchy has an entry point in the main navigation
+• [Y] Clicking it loads the hierarchy view
+Tree Display
+• [Y] Top-level entities (no parent) appear at the root
+• [Y] Each node shows: Name, Entity Type, Category, Classification, Status
+• [Y] Name is clickable and navigates to the location/asset detail page
+• [Y] Both Locations and Assets appear in the same unified tree (e.g. pump station + child pumps)
+Expand / Collapse
+• [Y] Clicking a node expands it to show direct children
+• [Y] Children load lazily (not all pre-loaded on page load)
+• [Y] A loading indicator is shown while children are fetching
+• [Y] Expanding one node does not expand others
+• [Y] Clicking an expanded node collapses it and hides children
+• [ ] &quot;Collapse All&quot; button resets all nodes back to root-level view
+Infinite Scroll (root level)
+• [Y] Root entities load in batches (not all at once)
+• [Y] Scrolling to the bottom loads more root entities
+• [Y] Loading indicator shown during fetch
+Search — Dropdown
+• [Y] Search bar is at the top of the hierarchy
+• [Y] Typing fewer than 3 characters does not trigger a search
+• [Y] At 3+ characters, a dropdown appears with matching results
+• [ ] Matching text in entity names is highlighted
+• [Y] Each result shows the breadcrumb path (ancestors → chevrons → name)
+• [Y] If breadcrumb is too long, shows first and last with … in between
+• [Y] Selecting a single item from the dropdown filters the tree to show only that entity
+• [ ] Tree is expanded only to the matched entity (matched entity itself is not expanded further)
+Search — Enter / Full Search
+• [ ] Pressing Enter executes a search returning all matching entities
+• [ ] Tree expands to show all matches, but not their children
+Search Pills
+• [ ] After selecting a single item: pill shows the breadcrumb path to that item
+• [ ] After pressing Enter: pill shows the search term
+• [Y] Pill has a dismiss/close button
+• [ ] Dismissing the pill resets the hierarchy view to its original state
+@Lisha Prasad</div></article></td></tr><tr class="bounced"><td><strong>CR-408</strong><div>View Location/Asset (Entity) Detail</div></td><td>2026-09-10 19:22:50.235 UTC</td><td>2026-09-14 19:52:12.064 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>4 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Details block doesn&#39;t show following fields:</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587909, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Category &amp; Class header should say Category &amp; Classification Attributes</p><p><strong>Requirement comparison:</strong> Description: “• Category &amp; Classification Attributes”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587909, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Missing fields for Warranty Number and Manufacturer</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587909, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Change Physical Condition to Physical Assessment</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587909, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member,I want to view all information about an infrastructure entity in a detail view so that I can understand the asset&#39;s attributes, relationships, history, and associated work without switching between screens.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• There is a navigational breadcrumb that displays at the top of the page
+• It displays a home icon with each subsequent navigation step separated by a chevron (“&gt;”)
+• Home will take the user back to the list page
+• For the entity detail page, show the appropriate list page (Asset or Location) and then show Asset Detail or Location Detail
+• The last item in the breadcrumb is not clickable
+• All others navigate the user back to that appropriate page
+• An “Actions” button appears on the top right inline with the navigation breadcrumb
+• Clicking this button expands an action drawer with the following actions:
+• Start a work order
+• Delete location/asset
+• The header of the page shows:
+• Small image of the asset or location
+• With no image, show generic avatar type icon with the first couple of letters of the entity in the circle
+• Name of the entity
+• Bold, larger font
+• Status of the entity
+• Shown beside the name in a rectangular pill
+• On a new line, show
+• ID
+• Parent of the entity
+• The entity detail view presents sections of data in tabs
+• Tabs are:
+• Identification
+• Financials &amp; Status
+• Work Orders
+• Attachments
+• Hierarchy
+• Contacts (for Locations only)
+• Identification tab
+• Fields are shown in blocks
+• Each block is independently editable (covered in edit entity story - CR-729)
+• Blocks are:
+• Details
+• Detail fields are:
+• Asset Name
+• Status
+• Image
+• Entity Type
+• ID
+• Asset Tag
+• Department
+• Description
+• Tracked Mobile
+• Category &amp; Classification Attributes
+• Category dropdown
+• Selection of Category loads any custom attributes associated to that Category
+• Classification dropdown
+• Classifications presented are filtered to those associated with the selected Category
+• Selection of Classification loads any custom attributes associated to that Classification
+• Asset Location or Location Geometry (depending on Entity Type)
+• User can select a Geometry Type on the entity record: Point, Linear, or Polygon
+• Based on geometry type selected, the appropriate coordinate/geometry input is presented:
+• Point: single coordinate (latitude/longitude)
+• Linear: polyline geometry input
+• Polygon: polygon boundary geometry input
+• Map interface is used to draw geometry
+• Geometry data is optional — an entity can be saved without geometry
+• If Geometry type is the same between the parent and the child, default the Geometry data of the child to be the Geometry data parent
+• Geometry type and data can be edited after creation
+• Tracked Mobile entities default to a geometry type of Mobile and do not require a static geometry input
+• This geometry type isn’t exposed in the UI and is defaulted behind the scenes
+• Entity attributes
+• For Asset entities, fields presented are:
+• Warranty Number (optional)
+• Warranty Expiration (optional)
+• Serial (optional)
+• Manufacturer (optional)
+• Make (optional)
+• Model (optional)
+• For Location entities, fields presented are:
+• Address (street, city, state/province, zip code)
+• Note that Contacts are Location attributes but will be covered below by a separate tab since this is a more complex interaction than filling out a simple field
+• For Tracked Mobile entities, fields presented are:
+• Tracker Info / ESN (optional)
+• Tracker Number — unique ID for the tracking device (optional)
+• Phone Number — cellular number associated with the tracking device (optional)
+• Financials &amp; Status tab
+• Condition block
+• Independently editable
+• Fields included are:
+• Physical Assessment (dropdown, optional)
+• Demand Assessment (dropdown, optional)
+• Functional Assessment (dropdown, optional)
+• Condition Rating (1–5 scale, optional)
+• Estimated Service Life (in months or years, optional)
+• Remaining Service Life (calculated)
+• End of Life Cycle (calculated)
+• Remaining Service Life and End of Life Date are calculated automatically from Install Date and Estimated Service Life if both are provided
+• Remaining Service Life is displayed on the entity detail view and calculated as: Estimated Service Life minus the time elapsed since Install Date
+• End of Life Date is displayed and calculated as: Install Date plus Estimated Service Life
+• Both fields update automatically when Install Date or Estimated Service Life is edited
+• If either Install Date or Estimated Service Life is not provided, the calculated fields display a clear indicator (e.g., &quot;Not enough data&quot;) rather than an error or blank
+• Remaining Service Life displays in the same unit (months or years) as Estimated Service Life was entered
+• Financial block
+• Fields included are:
+• Manufacture Date (optional)
+• Purchase Date (optional)
+• Install Date (optional)
+• Purchase Cost (optional)
+• Replacement Cost (optional)
+• Current Value (optional)
+• Asset Value History table
+• Table showing changes to current value
+• Date of change
+• Old value
+• New value
+• Status History table
+• Table showing changes in status
+• Date of change
+• Old value
+• New value
+• Condition Rating History chart
+• Chart showing changes to condition rating over time
+• Work Order tab
+• Open Work Orders
+• Table at the top of the page showing open work orders
+• Fields:
+• Title
+• Priority
+• Status
+• At the top of the table is a call to action to create a new work order for this entity
+• Work Order History
+• Table showing past work orders (work orders in a terminated status, either Cancelled or Completed)
+• Fields:
+• Title
+• Priority
+• Assigned To
+• Completion Date
+• Provide a way to search the table for the title of the work order
+• Provide a way to filter the table by the priority and assigned to
+• Attachements tab
+• Show attachments uploaded for this entity
+• Provide a way to view and download attachments
+• Provide a way to delete an attachment
+• Button at the top of the tab allows a new attachment to be uploaded
+• Hierarchy tab
+• Divided into 2 sections
+• Parent section
+• Shows the immediate parent of this entity
+• Shows a card similar to the cards presented in the list of locations/assets
+• Clicking the card navigates to the parent entity
+• Button at the top of this section provides a way to change the parent
+• Direct Children section
+• Button at the top provides a way to add a new child
+• Adding a new child would keep the user on the current entity page and show that new child asset in the grid
+• Table shows direct children of this entity in a grid view
+• Grid view is the same as the location/asset grid
+• Clicking the entity name in the grid navigates to that child record
+• Contacts tab (applicable only for Location entities)
+• Button at the top of the section to add a new contact
+• Contacts presented in a table
+• Clicking a row in the table expands to show contact detail information
+• Edit button appears at the top of this row
+• Clicking edit makes all fields for that contact editable
+• Edit button changes to a save button
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=500-8287&amp;p=f&amp;t=jmbzhJVamteeRIff-0
+Acceptance Criteria:
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-408</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 19:52:09.256 UTC</p><div class="comment-body">Comments from acceptance testing…
+• Identification tab
+• Details block doesn&#39;t show following fields:
+• Department
+• Tracked Mobile flag (only for assets)
+• Category &amp; Class header should say Category &amp; Classification Attributes
+• Category and Classification fields don’t show in that section 
+• Custom attributes also don&#39;t show
+• Equipment Details section (Asset attributes) 
+• Missing fields for Warranty Number and Manufacturer
+• Financial &amp; Status tab
+• Condition section
+• Change Physical Condition to Physical Assessment
+CC: @Taryn Krier @Nick Iwuc</div></article><article><p><strong>Raj Sojitra</strong> · 2026-08-25 06:50:01.872 UTC · Edited 2026-08-25 07:03:06.533 UTC</p><div class="comment-body">Changes of https://cloudpermit.atlassian.net/browse/CR-408 is covered in below PRs: 
+1. CR-937: https://github.com/cloudpermit/cr-web/pull/387 
+2. CR-938: https://github.com/cloudpermit/cr-web/pull/383</div></article><article><p><strong>Nick Iwuc</strong> · 2026-08-19 14:33:39.986 UTC</p><div class="comment-body">@Raj Sojitra I’ve added the proper controls. Let’s have the preview button work only on image files that can be opened in a new browser tab and be disabled on files that aren’t supported for now.
+[Attachment: Screenshot 2026-08-19 at 10.32.06 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-441</strong><div>2. Create an Inspection Group</div></td><td>2026-09-23 05:50:50.413 UTC</td><td>2026-09-25 20:48:32.825 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>2 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Placeholder text in create modal should say Enter an inspection group name, not Enter a category name</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 589134, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Default Question Type dropdown only has an option for Yes/No. Where are the other default question type options?</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 589134, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator, I want to create an Inspection Group so that I can establish a top-level category for organizing related inspection forms (e.g., General Inspections, Playground Safety, Fire &amp; Life Safety).
+Feature Summary:
+The centralized inspection library has three levels:
+Inspection Group The top-level categorization unit. Groups organize inspection forms by operational domain or purpose, replacing the module as the organizational concept. Examples: General Inspections, Workplace Safety, Fire &amp; Life Safety, Aquatic Inspections, Playground Safety, Roads &amp; Infrastructure.
+​
+Groups are defined at the system level and are available across all assets regardless of asset type, category, or classification. Groups are a flat list.
+​
+Inspection Form An individual inspection checklist that belongs to one Inspection Group. An Inspection Group can contain many forms. Examples within General Inspections: Hallway &amp; Interior, Exterior of Building, Electrical Service, Heating System, etc.
+​
+Inspection Question Individual questions within a form. The question is the atomic unit of an inspection. Each question has a type that determines how it is answered and whether it can generate a fault.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Creating a new Inspection Group opens a modal window
+• User provides the following information to add the group
+• Name (required, must be unique within the organization)
+• Default Question Type — the question type pre-selected when adding new questions to forms in this group (required)
+• Department: All Departments or scoped to specific Department (defaults to All Departments)
+• Group is created in an Enabled state by default
+• Clicking create button on the modal would add the new Inspection Group and refresh the list page to show the newly added group
+• New group is immediately available in the inspection library and in the form association picker on asset records
+• Forms created under this group inherit the visibility defined to the group
+• Shared forms are visible to all users; Department-Scoped forms are visible only to users in the designated departments
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/6FY58eG8tpYsgTXirc0oDN/CR-465---Inspection-Library-Configuration?node-id=43-12556&amp;t=eo2sIgZWMMT2km2j-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-441</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:48:32.710 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Placeholder text in create modal should say Enter an inspection group name, not Enter a category name
+• [Attachment: Screenshot 2026-09-25 at 4.44.17 PM.png]
+• Default Question Type dropdown only has an option for Yes/No. Where are the other default question type options?
+[Attachment: Screenshot 2026-09-25 at 4.44.24 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png]
+• Why does the Department show up in all caps with an underscore?
+• [Attachment: Screenshot 2026-09-25 at 4.47.17 PM.png][Attachment: Screenshot 2026-09-25 at 4.47.29 PM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-444</strong><div>5. Create an Inspection Form</div></td><td>2026-09-14 20:04:22.611 UTC</td><td>2026-09-25 20:57:36.397 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> UX or behavior request — scope needs review</p><p><strong>Could it have been avoided?</strong> Cannot determine from the available evidence</p><p>1 feedback item identified. The feedback may reflect clarification or a changed expectation; confirm the original scope before treating it as a development omission.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Update the placeholder text in the modal</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 589135, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator, I want to create an Inspection Form within an Inspection Group so that I can define a specific inspection checklist that can be associated to assets and performed by field staff.
+Feature Summary:
+The centralized inspection library has three levels:
+Inspection Group The top-level categorization unit. Groups organize inspection forms by operational domain or purpose, replacing the module as the organizational concept. Examples: General Inspections, Workplace Safety, Fire &amp; Life Safety, Aquatic Inspections, Playground Safety, Roads &amp; Infrastructure.
+​
+Groups are defined at the system level and are available across all assets regardless of asset type, category, or classification. Groups are a flat list.
+​
+Inspection Form An individual inspection checklist that belongs to one Inspection Group. An Inspection Group can contain many forms. Examples within General Inspections: Hallway &amp; Interior, Exterior of Building, Electrical Service, Heating System, etc.
+​
+Inspection Question Individual questions within a form. The question is the atomic unit of an inspection. Each question has a type that determines how it is answered and whether it can generate a fault.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• User can create a new Inspection Form in a modal by providing:
+• Name (required, must be unique within the parent group)
+• Parent Inspection Group (required)
+• Give the ability to create an Inspection Group on the fly
+• Dropdown is a type-ahead and if the searched term isn’t found, prompt the user to create a new Inspection Group
+• When creating a new group, dynamically show two additional fields under the Group name
+• Default Question Type (required, defaulted to Yes/No/Fault)
+• Department Visibility (required, defaulted to All Departments
+• Inspection Group isn’t actually created until the modal form is submitted
+• Description (optional)
+• Form is created in an Enabled state
+• After form is created, user is navigated to the view/edit inspection form page
+• The forms inherit visibility from the Inspection Group they belong to
+• Shared forms are visible to all users; Department-Scoped forms are visible only to users in the designated departments
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/6FY58eG8tpYsgTXirc0oDN/CR-465---Inspection-Library-Configuration?node-id=43-14482&amp;t=eo2sIgZWMMT2km2j-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-444</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:57:34.583 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Update the placeholder text in the modal
+• For name, use the following as placeholder text: “Enter a form name”
+• For Description, use the following as placeholder text: “Enter a description”
+• [Attachment: Screenshot 2026-09-25 at 4.54.14 PM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-649</strong><div>Configure Work Order Number Prefix and Sequence</div></td><td>2026-09-11 06:40:19.607 UTC</td><td>2026-09-15 19:29:41.285 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible requirement ambiguity</p><p><strong>Could it have been avoided?</strong> Cannot determine from the available evidence</p><p>2 feedback items identified. The feedback may reflect clarification or a changed expectation; confirm the original scope before treating it as a development omission.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible requirement ambiguity</strong></p><p><strong>Reported gap / requested change:</strong> One additional question/feedback, it seems that you can’t move the current work order number down. Shouldn’t you be able to adjust that number as long as there are no work orders with a number lower than that? The goal is for work order number to be unique so as long as we don’t allow the user to drop the number to a point where there could potentially be a duplicate we should be ok, right?</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Resolve the specific question with the requirement owner and record a testable example before implementation.</p><p class="muted">Evidence: comment 587993, shown below.</p></li><li><p><strong>Possible requirement ambiguity</strong></p><p><strong>Reported gap / requested change:</strong> What should the behavior be here?</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Resolve the specific question with the requirement owner and record a testable example before implementation.</p><p class="muted">Evidence: comment 587926, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator, I want to configure the work order number prefix and starting sequence so that generated work order numbers follow our organization&#39;s numbering convention.
+Feature Summary:
+Every work order in Cloudassets is created from the same base template. There is no selection of a form group at creation time. Work Order Category provides categorization and can optionally surface additional custom fields, but the base fields are always present.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• In the left nav, there is an option for Settings under a Work Orders menu item
+• On this page is a section called Work Order Number Generator
+• Admin can set a configurable prefix for work order numbers in work order settings
+• Admin can view the current sequential counter value
+• Admin can set a new sequential counter value
+• Perform validation to make sure the new counter value is unique
+• Work order numbers are auto-generated as: prefix + next sequential number
+• Numbers are unique and never reused within the organization
+• The prefix and sequence are system-wide (single sequence and prefix, not per category)
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=80-5291&amp;t=FJ5oHxZLdhNtPnR1-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-649</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 19:29:38.743 UTC</p><div class="comment-body">@Raju Gupta Let’s update this page to use the same edit paradigm we use in other places. Each section should be read-only with an edit button in the top right. When clicking edit, the inputs become editable and save and cancel buttons are present. Use a light gray background in each section which helps show the input fields (they will have a white background). 
+One additional question/feedback, it seems that you can’t move the current work order number down. Shouldn’t you be able to adjust that number as long as there are no work orders with a number lower than that? The goal is for work order number to be unique so as long as we don’t allow the user to drop the number to a point where there could potentially be a duplicate we should be ok, right?
+CC: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Nick Iwuc</strong> · 2026-09-15 18:54:19.674 UTC</p><div class="comment-body">@Andrew Blue @Raju Gupta @Taryn Krier The Figma has been updated.</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-15 00:53:11.507 UTC</p><div class="comment-body">@Nick Iwuc @Taryn Krier The WO settings page seems to look and behave a little different than other blocks where you can save. There is no read-only with an edit button that enables save and cancel. Instead, there is a constant save button that is a different color and size than other save buttons.
+[Attachment: image-20260915-005253.png]What should the behavior be here?</div></article></td></tr><tr class="bounced"><td><strong>CR-650</strong><div>Configure Work Order Categories and Custom Fields</div></td><td>2026-09-21 03:13:52.051 UTC</td><td>2026-09-23 19:20:06.866 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible scope or design change</p><p><strong>Could it have been avoided?</strong> Cannot determine from the available evidence</p><p>2 feedback items identified. The feedback may reflect clarification or a changed expectation; confirm the original scope before treating it as a development omission.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> Everything looks good. The only request is that we show the same field types here that we do for entity category/classification. I’m not sure why the ticket originally called out a subset of field types. I’ve removed that blurb.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 588890, shown below.</p></li><li><p><strong>Possible scope or design change</strong></p><p><strong>Reported gap / requested change:</strong> If we can include those additional field types, we should be good!</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Confirm when the requested behavior was agreed and update the acceptance criteria and design together before further development.</p><p class="muted">Evidence: comment 588890, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Requirement text changed after entry to Acceptance Testing. The current wording cannot prove what was required during development.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator, I want to create and manage Work Order Categories with optional custom fields so that work orders can be categorized and can capture domain-specific data without cluttering the base form.
+Feature Summary:
+Work Order Category is the replacement for Work Order Groups as a categorization mechanism. It follows the same pattern as asset category and classification custom attributes.
+Work Order Category definition includes:
+• Name
+• Description
+• Enabled / Disabled
+• Custom fields defined for this type
+Custom fields defined on a Work Order Category appear on the work order form in addition to the base fields whenever a work order of that type is created or edited. Custom field configuration follows the same model as asset custom attributes: label, field type, required or optional, and display order.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Under the Work Orders menu in the leftnav there is an navigation item for Categories
+• Work Order Categories appear in a table of rows
+• Search by Name or filter by Status
+• Clicking a row navigates to the Work Order Category detail page
+• Rows show
+• Name (as a link)
+• Clicking the Name would drill into the detail page
+• Status
+• Admin can create a Work Order Category with: name (required, unique), description (optional), enabled/disabled status
+• Create happens in a modal window
+• Drilling into the detail page for a Work Order Category shows a Details tab and a Custom Fields tab
+• Details
+• Shows Category Name and Status
+• User can edit Name and Status
+• Custom Fields
+• Admin can define custom fields on a category using the same model as asset custom attributes: label, field type, required/optional, display order
+• Custom fields defined on a category appear on the work order form (in addition to base fields) whenever a work order of that category is created or edited
+• Disabling a category removes it from selection for new work orders but does not affect existing work orders assigned to it
+• Seed the account with an initial Work Order Category of &quot;General&quot;
+• At least one enabled Work Order Category must exist for work order creation to function
+• Custom field configuration changes apply to new/edited work orders; existing stored values are handled consistently with the asset custom-attribute pattern
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=84-7146&amp;t=FJ5oHxZLdhNtPnR1-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-650</h3><article><p><strong>Andrew Blue</strong> · 2026-09-23 19:20:04.339 UTC</p><div class="comment-body">Feedback from acceptance testing
+Everything looks good. The only request is that we show the same field types here that we do for entity category/classification. I’m not sure why the ticket originally called out a subset of field types. I’ve removed that blurb.
+If we can include those additional field types, we should be good!</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-22 20:04:20.279 UTC</p><div class="comment-body">@Kamlesh Gorasiya The video looks good. I’ll perform acceptance testing tomorrow when I get back home (I’m traveling the first part of this week). 
+The data type isn’t able to be edited because there is concern that changing the data type would be destructive to data already entered for this field on existing locations/assets. So that behavior is intentional.</div></article><article><p><strong>Taryn Krier</strong> · 2026-09-22 13:25:32.502 UTC</p><div class="comment-body">@Andrew Blue Yes, similar to the deactivate clarification seen in the video above in this comment thread.  Keep it clear for what they’re deleting.
+[Attachment: image-20260922-132448.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-652</strong><div>Create a Work Order from the Universal Base Template</div></td><td>2026-09-23 21:05:55.313 UTC</td><td>2026-09-25 19:27:38.307 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>3 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> The assigned to dropdown shouldn’t show pills when the dropdown is expanded. It should operate as a type-ahead multi-select dropdown. Once a user is selected, it should appear as a pill.</p><p><strong>Requirement comparison:</strong> Description: “• Assigned To (optional, multi-select system users)”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 589114, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> It should look like this:</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 589114, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Instead of:</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 589114, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Department Head or Supervisor, I want to create a work order from a single base template, starting with the associated asset so that I can log work against any asset without selecting a form group.
+Feature Summary:
+Every work order in Cloudassets is created from the same base template. There is no selection of a form group at creation time. Work Order Category provides categorization and can optionally surface additional custom fields, but the base fields are always present.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Work Order creation begins by clicking a Create Work Order button on the Work Order list or from a specific asset
+• User fills out a short form of key and required fields and then navigates to the work order detail page on creation
+• Fields displayed are:
+• Title
+• Description
+• Location or Asset
+• Use asset picker used to assign a parent entity to an asset or location
+• Work Order Category
+• Priority
+• Defaulted to Medium
+• Status
+• Defaulted to New
+• Work Type
+• Assigned To
+• Due Date
+• If there are required custom fields associated with the Work Order Category, those are displayed in a second modal window after clicking the Create Work Order button
+• Button verbiage at the bottom changes from “Create Work Order” to “Next”
+• Creation becomes a two step process
+• On save, a work order number is auto-generated and Source is set to &quot;Manual&quot;
+• Required fields must be completed before the work order can be saved
+• For context, these are all work order base fields:
+• Title (required, one-line summary)
+• Work Order Category (required)
+• Priority (required)
+• Priority values are: 
+• Low
+• Medium
+• High
+• Critical
+• Status (required; defaults to New in the modal but can be changed by the user)
+• Status values are:
+• Request
+• New
+• Pending
+• In Progress
+• On Hold
+• Pending Approval
+• Cancelled
+• Completed
+• Work Type (required)
+• Trade (optional)
+• Description (required, multi-line)
+• Special Instructions (optional)
+• Assigned To (optional, multi-select system users)
+• A work order can be assigned to one or more users
+• Requested Date (optional, defaults to creation date)
+• Scheduled Start Date (optional)
+• Due Date (optional)
+• Estimated Hours (optional)
+• Estimated Cost (optional)
+• Requester (optional free-text name and/or email; not required to be a system user)
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=123-9671&amp;t=FJ5oHxZLdhNtPnR1-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-652</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 19:27:36.735 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• The assigned to dropdown shouldn’t show pills when the dropdown is expanded. It should operate as a type-ahead multi-select dropdown. Once a user is selected, it should appear as a pill.
+• It should look like this:
+• [Attachment: Screenshot 2026-09-25 at 3.23.45 PM.png]Instead of:
+• [Attachment: Screenshot 2026-09-25 at 9.43.26 AM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-18 20:33:01.569 UTC</p><div class="comment-body">@Arpit Khandelwal You should be able to find all the colors for the status pills here:
+
+https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=601-4540&amp;t=WbzQ15ZEnE4s9sED-4cc: @Nick Iwuc @Taryn Krier</div></article><article><p><strong>Arpit Khandelwal</strong> · 2026-09-18 15:16:52.062 UTC</p><div class="comment-body">@Andrew Blue For the Status field also, we need the color labels for all available status options. In Figma, only three status options and their colors are currently shown. Could you please provide the color mapping for the remaining statuses as well ?</div></article></td></tr><tr class="bounced"><td><strong>CR-655</strong><div>View Work Order List</div></td><td>2026-09-16 06:12:56.850 UTC</td><td>2026-09-17 17:54:51.915 UTC</td><td>Bounced</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>5 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> There is a weird formatting thing happening for selected items in a filter dropdown.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588324, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> On the Created Date filter, can we just move to straight showing the date range selector? Making the user check a checkbox when it’s the only thing they can do is kind of frustrating and doesn’t add any value.</p><p><strong>Requirement comparison:</strong> Description: “• Created Date range”</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588324, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Instead of saying Entity in the sort by dropdown and in the filter, let’s say Asset/Location.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588323, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> That’s a good question about what that Asset/Location picker should look like. @Nick Iwuc @Taryn Krier, I think I need your help here. We need to have a way to pick one or more assets/locations to filter down the work order list. And I almost think we need to provide a way to select a specific entity, or this entity and all it’s children (I want to see everything happening at Town Hall which includes it and all of it’s child floors, rooms, etc.)</p><p><strong>Requirement comparison:</strong> Description: “• A single work order list presents work orders”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588323, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Descending priority sort is displaying medium as of now. It should display low. Will be fixed.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588302, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Requirement text changed after entry to Acceptance Testing. The current wording cannot prove what was required during development.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a Department Head or Supervisor, I want a single unified list of all work orders across all asset types so that I can monitor and find work without navigating module-based tabs.
+Feature Summary:
+A unified work order list presents all work orders across all asset types and domains in a single view. This replaces the per-module, per-group tabbed work order list in CityReporter.
+The list is filterable by:
+• Work Order Number
+• Title / keyword search
+• Work Order Category
+• Work Type
+• Priority
+• Status
+• Assigned To
+• Asset / Location
+• Asset Category and Classification
+• Created Date range
+• Due Date range
+Default filter on load: open work orders (all non-terminal statuses) 
+Results are exportable.
+A visual status indicator (color or icon) on each row reflects the work order&#39;s current state and any overdue condition.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• A single work order list presents work orders
+• The list is searchable by: WO Number, WO Title
+• The list is filterable by: Work Order Category, Work Type, Priority, Status, Assigned To, Asset/Location, Asset Category and Classification, Created Date range, Due Date range
+• Default filter on load shows open work orders (all non-terminal statuses; everything but Cancelled or Completed)
+• For Due Date, make sure there is an option to choose what is coming due soon, what is overdue, and to provide a date range
+• This list is sortable by any of the columns below
+• Sort is in a dropdown at the top of the list
+• Clicking an item once sorts ascending, clicking again sorts descending, clicking a third time removes sort
+• List columns are:
+• Defaults: 
+• WO Number
+• Title
+• Asset/Location
+• Work Order Category
+• Priority
+• Status
+• Assigned To
+• Due Date
+• List is presented in a stacked grid format (rows of cards) to prevent a horizontal scroll
+• Load 20 records at a time
+• New records are loaded with an infinite scroll pattern
+• Clicking anywhere on the card navigates to the work order detail page
+• Results are exportable
+• Export button at the top of the page
+• Results exported into Excel
+• Only export columns showing in the grid
+• All work orders based off filtering would download into Excel
+• List loads and filters within acceptable performance bounds for large work order volumes
+• 2 seconds as a maximum wait time
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/uSipFjXqjLjV5AEjZlf5Fd/CR-648---Base-Work-Order?node-id=4-1845&amp;t=rf1BtU2ByuNOmYKL-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-655</h3><article><p><strong>Andrew Blue</strong> · 2026-09-17 17:54:48.394 UTC</p><div class="comment-body">Couple of new things I found today while trying to respond to Deepanshu.
+There is a weird formatting thing happening for selected items in a filter dropdown.
+[Attachment: Screenshot 2026-09-17 at 1.47.06 PM.png]On the Created Date filter, can we just move to straight showing the date range selector? Making the user check a checkbox when it’s the only thing they can do is kind of frustrating and doesn’t add any value.
+[Attachment: Screenshot 2026-09-17 at 1.46.18 PM.png]</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-17 17:52:55.075 UTC</p><div class="comment-body">@Deepanshu Srivastava I think Nick is trying to show the UX behavior in Figma, not the values to be displayed. Looks to me like showing it’s a multi-select filter, what hover state looks like, and then showing we should badge the number of records selected in the dropdown. The actual values for Priority should be defined in https://cloudpermit.atlassian.net/browse/CR-652. They are:
+• Priority (required)
+• Priority values are: 
+• Low
+• Medium
+• High
+• Critical
+Let’s rename the “Name” sort to “WO Name”.
+Instead of saying Entity in the sort by dropdown and in the filter, let’s say Asset/Location. 
+That’s a good question about what that Asset/Location picker should look like. @Nick Iwuc @Taryn Krier, I think I need your help here. We need to have a way to pick one or more assets/locations to filter down the work order list. And I almost think we need to provide a way to select a specific entity, or this entity and all it’s children (I want to see everything happening at Town Hall which includes it and all of it’s child floors, rooms, etc.)</div></article><article><p><strong>Deepanshu Srivastava</strong> · 2026-09-17 14:15:42.604 UTC</p><div class="comment-body">@Andrew Blue 
+• The search is working fine. The “Untitled Work Order“ which was searched in the screenshot, is the default behavior of UI when workorder name is not present/null in the DB. So when you search “order“ it won’t return anything.
+• Searching by WO number is working. Search triggers after the user enters at least 3 characters (we have this functionality implemented already).
+• Priority sort has 3 types as per figma. Critical can be added though.
+• Ascending priority sort will then display critical too.
+• Descending priority sort is displaying medium as of now. It should display low. Will be fixed.
+• “Name“ is “Work Order Name“ in sort by dropdown. Can be renamed.
+• Sort by work order number is screen zoom out issue. It gets broken when screen is at 65% zoom out. Above that it works fine. (verified at local).
+
+[Attachment: image-20260917-141416.png]
+@Patrick Roy  @Manish Bhardwaj  @Nick Iwuc  CC</div></article></td></tr><tr class="bounced"><td><strong>CR-729</strong><div>Edit Location/Asset (Entity) Details</div></td><td>2026-09-14 20:04:11.403 UTC</td><td>2026-09-16 21:19:55.095 UTC</td><td>Bounced</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>12 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Don&#39;t show dash for empty description</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> As a pattern, don&#39;t show a dash for any empty field that doesn&#39;t have a label</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Status only shows Active and Inactive</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> These should hopefully match the values already used in CityReporter for asset status</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> I can’t upload a .jpg file as an attachment or the image avatar for a location/asset. What file types are allowed?</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Location geometry doesn&#39;t allow for placing points or drawing lines and polygons (screenshot)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Update Condition Rating field so that 5 is the best and 1 is the worst. Invert the dropdown values so 5 appears at the top. Add verbiage to give context that 5 is the best and 1 is the worst</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Update the display of the condition rating when in read-only mode</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Instead of showing something like 3/5 show 5 stars with the stars filled in to represent the rating</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> The color of the stars should match the deep purple of the sidebar background</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> The chart shouldn’t show every day if there has been no change in rating. It should plot points for the days in which the rating did change</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Remove Purchase Cost from Value History table</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 588167, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member,I want to view all information about an infrastructure entity in a detail view so that I can understand the asset&#39;s attributes, relationships, history, and associated work without switching between screens.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+Requirements:
+• Clicking edit on a block enables fields in that block to be edited
+• Only applicable to one block at a time; cannot have more than one block in edit mode
+• Block changes to a dotted line outline
+• Edit button changes to Save and Cancel buttons
+• Save updates the asset
+• Fire validation for required fields, field type validation, etc.
+• Cancel discards changes and reverts fields back to their old value
+• Clicking either Save or Cancel will change the block back to view mode
+• If there are unsaved changes in a block and the user tries to navigate way (to a new page or tab) or tries to edit a new block, prompt them that they have unsaved changes that will be lost if they continue
+• Show a different message for trying to edit a new block vs. trying to navigate to a new page/tab
+• Verbiage:
+• Navigating away:
+• You have unsaved changes that will be lost if you navigate away.
+• Trying to edit a new block:
+• You can only edit one section of the form at a time.
+• Remaining Service Life and End of Life Date recalculate automatically when Install Date or Estimated Service Life is changed
+• Status, Physical/Demand/Functional Assessment, Condition Rating, and value fields maintain a history log (viewable in the detail view)
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?t=DLlXs2QSFP1Ciwy9-0
+Acceptance Criteria:
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-729</h3><article><p><strong>Andrew Blue</strong> · 2026-09-16 21:19:54.051 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Don&#39;t show dash for empty description
+• As a pattern, don&#39;t show a dash for any empty field that doesn&#39;t have a label
+• If the field has a label then we can show the dash because it’s clear the dash is related to that field
+• Status only shows Active and Inactive
+• Status (required, defaulted to Active; options are: Purchased, Installed, Active, Inactive, Stolen, Decommissioned)
+• These should hopefully match the values already used in CityReporter for asset status
+• I can’t upload a .jpg file as an attachment or the image avatar for a location/asset. What file types are allowed?
+• Location geometry doesn&#39;t allow for placing points or drawing lines and polygons (screenshot)
+• [Attachment: Screenshot 2026-09-16 at 11.17.08 AM.png]
+• Update Condition Rating field so that 5 is the best and 1 is the worst. Invert the dropdown values so 5 appears at the top. Add verbiage to give context that 5 is the best and 1 is the worst
+• 5 - Excellent
+• 4 - Good
+• 3 - Fair
+• 2 - Poor
+• 1 - Critical
+• Update the display of the condition rating when in read-only mode
+• Instead of showing something like 3/5 show 5 stars with the stars filled in to represent the rating
+• A rating of 5 would show 5 filled in stars; a rating of 3 would show 3 filled in stars, etc.
+• The color of the stars should match the deep purple of the sidebar background
+• Condition history chart updates each time you change the rating and just shows a year as a placeholder
+• Anchor the chart to a daily changes. If the rating changes multiple times during a day, the chart would show the latest rating for that day
+• Legend at the bottom of the chart would reflect the day of the change
+• The chart shouldn’t show every day if there has been no change in rating. It should plot points for the days in which the rating did change
+• Condition history chart permanently shows a label
+• [Attachment: image-20260916-190024.png]
+• Remove Purchase Cost from Value History table
+• The purchase price won’t change but replacement cost and current value will
+• Updating the replacement cost for an entity that also had a current value just showed the replacement cost in the table. Shouldn’t it show both value, even though the current value didn’t change? The current implementation makes it look like current value went to 0 or something.
+• [Attachment: Screenshot 2026-09-16 at 12.05.50 PM.png]
+CC: @Patrick Roy @Taryn Krier @Nick Iwuc</div></article><article><p><strong>Andrew Blue</strong> · 2026-09-10 14:26:14.451 UTC</p><div class="comment-body">@Raj Sojitra All of those fields should be optional. A user could enter in any of those dates or none of those dates. 
+CC: @Manish Bhardwaj @Patrick Roy @Pamela Liu</div></article><article><p><strong>Raj Sojitra</strong> · 2026-09-10 09:59:54.956 UTC</p><div class="comment-body">Hi @Andrew Blue  @Patrick Roy @Pamela Liu 
+Should we allow users to enter the installation date without providing the manufacturing and purchase dates, or vice versa? Or should all three dates be mandatory fields?
+[Attachment: image-20260910-095627.png]cc: @Manish Bhardwaj</div></article></td></tr><tr class="bounced"><td><strong>CR-811</strong><div>View Assets - Grid View</div></td><td>2026-08-31 06:42:21.320 UTC</td><td>2026-09-15 19:33:21.498 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>6 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587995, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Update the treatment of selected filters.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587995, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587995, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Sort should move to the headers in the filter. Clicking the header should sort the table based off that column. Remove the sort by option from the filter bar</p><p><strong>Requirement comparison:</strong> Description: “• Clicking a table header sorts the table based off the values in that column”</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 587995, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Only show clear filters when a filter has been selected</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587995, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> It should continue to show to the left of the filters but only show it if there is something to clear</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587995, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a municipal staff member I want to navigate to a view of Assets so that I can browse infrastructure from the perspective that matches my task, either finding a place or finding a thing.
+Feature Summary:
+As a municipal staff member, I want to browse, navigate, and search infrastructure assets through an intuitive interface that reflects how I think about real-world infrastructure, organized by place and by thing, so that I can find assets quickly, understand relationships between them, and take action without friction.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• The main navigation includes two distinct entry points: &quot;Locations&quot; and &quot;Assets&quot;
+• The active context (Locations or Assets) is clearly indicated in the navigation UI
+• Show a primary button with a call to action to add an asset
+• Show a secondary button to export the list of assets
+• Provide a way to flip between card view and table/data grid view
+• Default is a card view
+• Provide a way to search sort, and filter the records displayed
+• Search
+• Searches based off name or asset tag and returns records that match
+• Sort
+• Card view sort by:
+• Name (A-Z and Z-A)
+• Last Updated Date (Newest to Oldest and Oldest to Newest)
+• Grid View:
+• Sort moves to the table headers instead of beside the search/filter bar
+• Clicking a table header sorts the table based off the values in that column
+• Filter
+• Fields to filter by:
+• Category and Classification
+• Status
+• Has Faults
+• Has Open Work Orders
+• Asset view displays Asset entities (entity type = Asset) in a card view or a table/data grid
+• Fields to display:
+• ID
+• Asset Tag
+• Asset Status
+• Name
+• Category
+• Classification
+• Number of open work orders
+• Next inspection date
+• Number of outstanding faults
+• Card View
+• Displays an uploaded image of the Asset with other fields below
+• What to display if the entity doesn’t have a picture
+• Show the icon used when the classification is created
+• If no icon for the classification, show first couple of letters of the name in a circle
+• Whole card is clickable to drill into the asset detail page
+• Cards would load with an infinite scroll paradigm where additional cards are loaded as the last loaded cards appear on the screen
+• Show 20 at a time and then load as the user scrolls
+• Grid View
+• Fields are shown in a data table
+• Show 20 records at a time with pagination to move through the list
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/XCUNu8lTA72Txz0YPLOrTP/CR-380-Unified-Asset-Hierarchy?node-id=500-8287&amp;p=f&amp;t=3FzWZzF7BH21Jt1S-0
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-811</h3><article><p><strong>Andrew Blue</strong> · 2026-09-15 19:33:19.547 UTC</p><div class="comment-body">Feedback from acceptance testing…
+• Search doesn&#39;t search anywhere in the location name; only searches from the beginning (ex. typing in pump doesn&#39;t return all records that contain pump, only returns records that start with pump)
+• Update the treatment of selected filters.
+• • Show a badge in the filter dropdown representing the number of selected options in that filter (let’s the user quickly know they are looking at a filtered list)
+• Bring selected filters to the top of the dropdown above a line for the other filter options; filter shows selected below the line, too (see screenshot example)
+• [Attachment: image-20260911-210258.png]
+• Sort should move to the headers in the filter. Clicking the header should sort the table based off that column. Remove the sort by option from the filter bar
+• Only show clear filters when a filter has been selected
+• It should continue to show to the left of the filters but only show it if there is something to clear
+CC: @Nick Iwuc @Taryn Krier</div></article></td></tr><tr class="bounced"><td><strong>CR-1166</strong><div>1. List of Inspection Groups</div></td><td>2026-09-21 03:16:15.080 UTC</td><td>2026-09-25 20:37:26.714 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>2 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> Default question type labels look strange and don&#39;t match what you see in CityReporter</p><p><strong>Requirement comparison:</strong> Description: “• Default Question Type”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 589131, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Only show Clear filters when filters are enabled and move it to the left of the filter dropdowns</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 589131, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a user, I want to see a list of Inspection Groups so that I can see all the top-level categories for my inspection forms (e.g., General Inspections, Playground Safety, Fire &amp; Life Safety).
+Feature Summary:
+The centralized inspection library has three levels:
+Inspection Group The top-level categorization unit. Groups organize inspection forms by operational domain or purpose, replacing the module as the organizational concept. Examples: General Inspections, Workplace Safety, Fire &amp; Life Safety, Aquatic Inspections, Playground Safety, Roads &amp; Infrastructure.
+​
+Groups are defined at the system level and are available across all assets regardless of asset type, category, or classification. Groups are a flat list.
+​
+Inspection Form An individual inspection checklist that belongs to one Inspection Group. An Inspection Group can contain many forms. Examples within General Inspections: Hallway &amp; Interior, Exterior of Building, Electrical Service, Heating System, etc.
+​
+Inspection Question Individual questions within a form. The question is the atomic unit of an inspection. Each question has a type that determines how it is answered and whether it can generate a fault.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Show a list of Inspection Groups that have been added to the system
+• Show in a table of rows
+• Fields to display are:
+• Name
+• Default Question Type
+• Department
+• Status
+• Each row shows an edit button
+• Provide a search bar at the top of the table that searches on name
+• Provide filter options at the top right of the grid
+• Filters are:
+• Default Question Type
+• Department
+• Status
+• Default to only showing enabled Inspection Groups
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/6FY58eG8tpYsgTXirc0oDN/CR-465---Inspection-Library-Configuration?node-id=163-13409&amp;t=eo2sIgZWMMT2km2j-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-1166</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:37:25.062 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Default question type labels look strange and don&#39;t match what you see in CityReporter
+• [Attachment: Screenshot 2026-09-25 at 4.33.07 PM.png][Attachment: Screenshot 2026-09-25 at 4.33.15 PM.png]
+• Only show Clear filters when filters are enabled and move it to the left of the filter dropdowns</div></article></td></tr><tr class="bounced"><td><strong>CR-1171</strong><div>4. List of Inspection Forms</div></td><td>2026-09-16 05:59:59.412 UTC</td><td>2026-09-25 20:42:00.213 UTC</td><td>Acceptance testing</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Mixed feedback — review each finding</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>3 feedback items identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Search doesn&#39;t search for contains, seems to only search for things that start wtih the search string</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 589132, shown below.</p></li><li><p><strong>UX or behavior request — scope needs review</strong></p><p><strong>Reported gap / requested change:</strong> Move sort to the column headers and remove the sort by dropdown in the filters section</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Compare this request with the design and acceptance criteria agreed before development. Confirm whether it is an omission or a new expectation.</p><p class="muted">Evidence: comment 589132, shown below.</p></li><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> Only show Clear filters when a filter is applied and move that option to the left of the filter dropdowns</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 589132, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">User Story:
+As a System Administrator, I want to create an Inspection Form within an Inspection Group so that I can define a specific inspection checklist that can be associated to assets and performed by field staff.
+Feature Summary:
+The centralized inspection library has three levels:
+Inspection Group The top-level categorization unit. Groups organize inspection forms by operational domain or purpose, replacing the module as the organizational concept. Examples: General Inspections, Workplace Safety, Fire &amp; Life Safety, Aquatic Inspections, Playground Safety, Roads &amp; Infrastructure.
+​
+Groups are defined at the system level and are available across all assets regardless of asset type, category, or classification. Groups are a flat list.
+​
+Inspection Form An individual inspection checklist that belongs to one Inspection Group. An Inspection Group can contain many forms. Examples within General Inspections: Hallway &amp; Interior, Exterior of Building, Electrical Service, Heating System, etc.
+​
+Inspection Question Individual questions within a form. The question is the atomic unit of an inspection. Each question has a type that determines how it is answered and whether it can generate a fault.
+Module or Component Impact?
+• Cloudassets
+
+Requirements:
+• Show a list of Inspection Forms that have been added to the system
+• Show in a table of rows
+• Fields to display are:
+• Name
+• Inspection Group
+• Description
+• Status
+• The name of the form is a link to drill into the inspection form view/edit page
+• Provide a search bar at the top of the table that searches on name
+• Provide filter options at the top right of the grid
+• Filters are:
+• Inspection Group
+• Status
+• Default to only showing enabled Inspection Forms
+UX Plan:
+• User Journeys:
+• Navigation Steps:
+• Figma Link: https://www.figma.com/design/6FY58eG8tpYsgTXirc0oDN/CR-465---Inspection-Library-Configuration?node-id=163-12803&amp;t=eo2sIgZWMMT2km2j-4
+Acceptance Criteria:
+
+Open Questions:
+• Question:
+• Resolution:
+UAT Findings:
+Release Notes:
+Overview:
+Key Features:
+Benefits:</div></section><h3>Comments before bounce — CR-1171</h3><article><p><strong>Andrew Blue</strong> · 2026-09-25 20:41:57.800 UTC</p><div class="comment-body">Feedback from Acceptance Testing on Sep 25, 2026:
+• Search doesn&#39;t search for contains, seems to only search for things that start wtih the search string
+• Move sort to the column headers and remove the sort by dropdown in the filters section
+• Only show Clear filters when a filter is applied and move that option to the left of the filter dropdowns</div></article></td></tr><tr class="bounced"><td><strong>CR-1354</strong><div>Entity Parent Picker control - No child entries shows</div></td><td>2026-09-14 05:26:52.030 UTC</td><td>2026-09-14 14:59:45.183 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible missed requirement</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>1 feedback item identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see no child entries if I choose a bottom level node in the tree and then open the dropdown again.</p><p><strong>Requirement comparison:</strong> Description: “• In the dropdown to pick a parent, choose a bottom level node (an entity that doesn’t have any children)”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 587889, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">There are times the verbiage “No child entries.” shows up in the treeview dropdown for the entity picker control.
+[Attachment: image-20260828-173535.png]Steps to reproduce:
+• Create a location or an asset
+• In the dropdown to pick a parent, choose a bottom level node (an entity that doesn’t have any children)
+• Open the dropdown again and notice that there is an entry below the selected node that says “No child entities.”</div></section><h3>Comments before bounce — CR-1354</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:59:41.818 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see no child entries if I choose a bottom level node in the tree and then open the dropdown again.
+[Attachment: Screenshot 2026-09-14 at 10.58.28 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1357</strong><div>Entity parent picker - Show selected entity and breadcrumb</div></td><td>2026-09-14 05:26:49.509 UTC</td><td>2026-09-14 15:01:26.887 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible implementation or test gap</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>1 feedback item identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible implementation or test gap</strong></p><p><strong>Reported gap / requested change:</strong> I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see a breadcrumb if I type and search for an entity. I don’t see the new treatment described in this ticket.</p><p><strong>Requirement comparison:</strong> No sufficiently close wording was found in the loaded requirements. This does not prove the behavior was out of scope.</p><p><strong>Prevention:</strong> Reproduce the reported issue and add the failing scenario to pre-acceptance checks. Verify the original specification before assigning a cause.</p><p class="muted">Evidence: comment 587890, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">There is inconsistent behavior of the parent picker control depending on how an entity is selected. If you select an entity from the dropdown, you simply see the name of the entity.
+[Attachment: image-20260831-200310.png]If you select an entity by typing text and search the dropdown for that string, you see the entire breadcrumb of the entity.
+[Attachment: image-20260831-200347.png]To make things consistent, let’s move to a pattern of showing the selected entity along with the breadcrumb in a smaller font beneath. This should be similar to how items are returned when using the type ahead search.
+[Attachment: Screenshot 2026-08-26 at 4.14.51 PM.png]</div></section><h3>Comments before bounce — CR-1357</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 15:01:24.713 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see a breadcrumb if I type and search for an entity. I don’t see the new treatment described in this ticket.
+[Attachment: Screenshot 2026-09-14 at 11.00.33 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1449</strong><div>Create Location - Required field placement</div></td><td>2026-09-14 06:35:25.947 UTC</td><td>2026-09-14 14:33:29.034 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible missed requirement</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>1 feedback item identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.</p><p><strong>Requirement comparison:</strong> Description: “The validation should show the required field icon to the left of the chevron for the dropdown.”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 587888, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">The placement of the required field icon overwrites the chevron denoting that a field is a dropdown. See screenshot below.
+[Attachment: image-20260910-184515.png]
+The validation should show the required field icon to the left of the chevron for the dropdown. See screenshot below.
+[Attachment: image-20260910-184320.png]</div></section><h3>Comments before bounce — CR-1449</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:33:27.739 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.
+[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]</div></article></td></tr><tr class="bounced"><td><strong>CR-1450</strong><div>Create Asset - Required field placement</div></td><td>2026-09-14 06:35:28.401 UTC</td><td>2026-09-14 14:32:24.124 UTC</td><td>Done</td></tr><tr><td colspan="4" class="comments"><section class="analysis"><h3>Feedback analysis</h3><p class="muted">Local preliminary assessment · Review before drawing conclusions</p>
+<p><strong>Possible reason:</strong> Possible missed requirement</p><p><strong>Could it have been avoided?</strong> Potentially avoidable — verification needed</p><p>1 feedback item identified. Earlier requirement checks or testing may have caught some items; confirm the original scope and reproduce the issue.</p>
+<h4>What was missing and how to prevent it</h4><ol><li><p><strong>Possible missed requirement</strong></p><p><strong>Reported gap / requested change:</strong> I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.</p><p><strong>Requirement comparison:</strong> Description: “The validation should show the required field icon to the left of the chevron for the dropdown.”</p><p><strong>Prevention:</strong> Check the cited requirement against the specification agreed before development, then add a regression test for the behavior reported below.</p><p class="muted">Evidence: comment 587887, shown below.</p></li></ol>
+<h4>Assessment limits</h4><ul><li>This local assessment matches feedback wording to current requirement text; it does not establish developer fault or a confirmed root cause.</li><li>Only the three comments shown are assessed. Linked tickets, Figma designs, screenshots, code and test results have not been inspected.</li><li>Current requirement text is used; the specification at the start of development has not been reconstructed.</li></ul>
+<h4>Description (current)</h4><div class="requirement-body">The placement of the required field icon overwrites the chevron denoting that a field is a dropdown. See screenshot below.
+[Attachment: image-20260910-184515.png]
+The validation should show the required field icon to the left of the chevron for the dropdown. See screenshot below.
+[Attachment: image-20260910-184320.png]</div></section><h3>Comments before bounce — CR-1450</h3><article><p><strong>Andrew Blue</strong> · 2026-09-14 14:32:20.929 UTC</p><div class="comment-body">I logged into city 40 on https://app-razor.asset-dev.ca.cloudpermit.com:8443/cityreporter1 as cpadmin. I still see the required icon on top of the dropdown chevron for both locations and assets.
+[Attachment: Screenshot 2026-09-14 at 10.30.10 AM.png][Attachment: Screenshot 2026-09-14 at 10.30.23 AM.png]</div></article></td></tr><tr class=""><td><strong>CR-386</strong><div>Change Category or Classification on an Existing Entity</div></td><td>2026-09-16 04:38:26.796 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-389</strong><div>Auto-generate ID</div></td><td>2026-09-09 16:50:00.320 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-442</strong><div>3. Edit an Inspection Group</div></td><td>2026-09-30 05:09:50.398 UTC</td><td>Not bounced in range</td><td>PR merged</td></tr><tr class=""><td><strong>CR-445</strong><div>6. View/Edit an Inspection Form &amp; Details tab</div></td><td>2026-09-23 03:51:46.958 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-638</strong><div>Spike - Investigate Adopting React for Cloudassets and evaluating replacement of Kendo UI and ThemeBuilder</div></td><td>2026-08-19 21:10:27.276 UTC</td><td>Not bounced in range</td><td>In Review</td></tr><tr class=""><td><strong>CR-651</strong><div>Configure Work Order Dropdown Options (Work Type, Trade)</div></td><td>2026-09-16 18:22:14.135 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-656</strong><div>Due Date Warning Indicator</div></td><td>2026-09-30 05:07:01.602 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-657</strong><div>Work Order Detail View/Edit</div></td><td>2026-09-30 05:06:58.026 UTC</td><td>Not bounced in range</td><td>PR merged</td></tr><tr class=""><td><strong>CR-658</strong><div>Manage the Work Order Status Lifecycle</div></td><td>2026-09-30 05:07:11.921 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-660</strong><div>Copy(clone) a Work Order</div></td><td>2026-09-30 05:06:53.723 UTC</td><td>Not bounced in range</td><td>Acceptance testing</td></tr><tr class=""><td><strong>CR-670</strong><div>Initial Asset Hierarchy Backend design</div></td><td>2026-09-23 13:50:29.514 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-684</strong><div>Decouple Asset Form Group and Form from Class and Category</div></td><td>2026-09-15 16:09:09.570 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-829</strong><div>[API] Cloudassets — Asset List API</div></td><td>2026-08-25 05:56:29.806 UTC</td><td>Not bounced in range</td><td>Done</td></tr><tr class=""><td><strong>CR-1364</strong><div>Add logout button in Cloudasset</div></td><td>2026-09-10 08:32:11.843 UTC</td><td>Not bounced in range</td><td>Done</td></tr></tbody></table>
+</main></body></html>
